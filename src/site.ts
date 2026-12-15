@@ -4,7 +4,7 @@ export const PLACE = {
   tagline: "Marriage lawn, banquet hall and rooms in Bokaro Steel City",
   // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
   phone: "",
-  address: "Chas, Bokaro, Jharkhand (sample address)",
+  address: "Chas, Bokaro, Jharkhand",
   mapQuery: "Chas, Bokaro",
   events: ["Wedding", "Reception", "Engagement", "Birthday party", "Meeting or conference"],
   // Sample capacities and rents in rupees.

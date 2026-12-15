@@ -28,5 +28,6 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
   placeholders.
 - Tightened commit rule: every change or upgrade is logged here, committed and pushed, with no
   co-author or tool attribution.
-- Removed the "Sample website" banner from `src/App.tsx`. `noindex` kept. Page title, meta
-  description and sample address in `src/site.ts` still say "sample".
+- Removed the "Sample website" banner from `src/App.tsx`. `noindex` kept.
+- Removed "sample" wording from the page title and meta description in `index.html` and from the
+  address in `src/site.ts`.
