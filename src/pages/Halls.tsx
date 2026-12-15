@@ -1,5 +1,33 @@
+import { Users } from "lucide-react";
+import { PLACE } from "../site";
+import { rupees } from "../logic.js";
 import Section from "../components/Section";
+import GlassCard from "../components/GlassCard";
+import Reveal from "../components/Reveal";
+import Link from "../components/Link";
+import Thumb from "../components/Thumb";
 
 export default function Halls() {
-  return <Section title="Lawn and halls">Coming up.</Section>;
+  return (
+    <Section title="Lawn and halls" intro="Pick the space that fits your guest list. Rent is per day, food and decoration are extra.">
+      <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {PLACE.venues.map((v, i) => (
+          <li key={v.name}>
+            <Reveal delay={i * 0.08} className="h-full">
+              <GlassCard className="flex h-full flex-col gap-4">
+                <Thumb kind={v.name.toLowerCase().includes("lawn") ? "lawn" : "hall"} />
+                <div>
+                  <h3 className="font-display text-3xl">{v.name}</h3>
+                  <p className="text-dim">{v.kind}</p>
+                </div>
+                <p className="flex items-center gap-2 text-lg"><Users size={20} className="text-gold" aria-hidden />Up to <b className="tabular-nums">{v.max}</b> guests</p>
+                <p className="mt-auto text-lg">Rent <b className="font-display text-2xl text-gold tabular-nums">{rupees(v.rent)}</b> a day</p>
+                <Link to="/plan" params={{ hall: v.name }} className="btn btn-solid">Price {v.name}</Link>
+              </GlassCard>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
 }
