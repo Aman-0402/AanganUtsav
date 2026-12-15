@@ -35,3 +35,4 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
   react-three-fiber, royal dark look, multi-page hash routing, 1500px max width).
 - Wrote the redesign implementation plan: `docs/superpowers/plans/2026-12-16-redesign.md`.
 - Task 1: added hash router (`src/router.js`, `src/useRoute.ts`) with tests.
+- Task 2: added three, react-three-fiber, drei, motion; dark theme tokens; shell (Header, Footer, StickyBar); six route stubs; `site.ts` gets menu, steps, faq and loses photos.

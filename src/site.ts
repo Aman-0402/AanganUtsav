@@ -25,7 +25,21 @@ export const PLACE = {
     { name: "Deluxe room", sleeps: 2, price: 1800 },
     { name: "Family suite", sleeps: 4, price: 2800 },
   ],
-  photos: ["Marriage lawn at night", "Banquet hall", "Deluxe room"],
+  menu: [
+    { plate: "Veg plate", dishes: ["Paneer main", "Dal", "Seasonal vegetable", "Rice and roti", "Salad and papad", "One sweet"] },
+    { plate: "Non-veg plate", dishes: ["Chicken curry", "Dal", "Paneer main", "Rice and roti", "Salad and papad", "One sweet"] },
+  ],
+  steps: [
+    { title: "Check a date", text: "Pick your function, guests and food on the Plan page to see an estimate." },
+    { title: "Send an enquiry", text: "One tap opens WhatsApp with your details filled in." },
+    { title: "Visit and confirm", text: "Come and see the venue. Dates and prices are final only after you talk to us." },
+  ],
+  faq: [
+    { q: "Is the website price final?", a: "No. It is an estimate. Decoration, taxes and extras are confirmed when you enquire." },
+    { q: "Can I book online?", a: "No. Send an enquiry on WhatsApp and we confirm the date with you." },
+    { q: "Can I visit before booking?", a: "Yes. Message us and choose a time to see the lawn and hall." },
+    { q: "Do rooms come with function bookings?", a: "Rooms are booked separately. Ask on the Rooms page." },
+  ],
 };
 
 // "Website by" line. Fill in your own name and number.
