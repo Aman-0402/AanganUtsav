@@ -14,8 +14,9 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 
 ## Rules
 
-- After every change, commit and push to `origin/main` without waiting to be asked.
-- No `Co-Authored-By` line or other co-author or tool attribution in commits.
+- After every change or upgrade, save progress in `Agent.md` (log entry below), then commit and
+  push to `origin/main` without waiting to be asked. Applies to everything, including doc-only edits.
+- No `Co-Authored-By` line or any other co-author or tool attribution in commits.
 - Add a log entry below with every change.
 - Keep the "Sample website" banner and `noindex`. No real business's name, prices or photos, no
   invented reviews or ratings. No online payment or confirmed booking.
@@ -25,3 +26,5 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 
 - First version of the hotel and marriage hall demo. Developer name and phone are still
   placeholders.
+- Tightened commit rule: every change or upgrade is logged here, committed and pushed, with no
+  co-author or tool attribution.
