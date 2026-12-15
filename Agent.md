@@ -31,3 +31,5 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 - Removed the "Sample website" banner from `src/App.tsx`. `noindex` kept.
 - Removed "sample" wording from the page title and meta description in `index.html` and from the
   address in `src/site.ts`.
+- Wrote the redesign spec: `docs/superpowers/specs/2026-12-16-redesign-design.md` (3D hero with
+  react-three-fiber, royal dark look, multi-page hash routing, 1500px max width).
