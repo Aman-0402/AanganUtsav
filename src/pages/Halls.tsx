@@ -5,7 +5,8 @@ import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
 import Reveal from "../components/Reveal";
 import Link from "../components/Link";
-import Thumb from "../components/Thumb";
+import PhotoFrame from "../components/PhotoFrame";
+import type { ImageKey } from "../assets/images";
 
 export default function Halls() {
   return (
@@ -15,7 +16,7 @@ export default function Halls() {
           <li key={v.name}>
             <Reveal delay={i * 0.08} className="h-full">
               <GlassCard className="flex h-full flex-col gap-4">
-                <Thumb kind={v.name.toLowerCase().includes("lawn") ? "lawn" : "hall"} />
+                <PhotoFrame name={v.photo as ImageKey} alt={`${v.name}: ${v.kind}`} />
                 <div>
                   <h3 className="font-display text-3xl">{v.name}</h3>
                   <p className="text-dim">{v.kind}</p>

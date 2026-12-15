@@ -7,11 +7,11 @@ export const PLACE = {
   address: "Chas, Bokaro, Jharkhand",
   mapQuery: "Chas, Bokaro",
   events: ["Wedding", "Reception", "Engagement", "Birthday party", "Meeting or conference"],
-  // Sample capacities and rents in rupees.
+  // Sample capacities and rents in rupees. `photo` picks the picture in src/assets/images.ts.
   venues: [
-    { name: "Aangan Lawn", kind: "Open lawn with stage and parking", max: 1000, rent: 60000 },
-    { name: "Utsav Hall", kind: "Air-conditioned banquet hall", max: 400, rent: 35000 },
-    { name: "Baithak", kind: "Small room for meetings and family functions", max: 60, rent: 8000 },
+    { name: "Aangan Lawn", photo: "lawn", kind: "Open lawn with stage and parking", max: 1000, rent: 60000 },
+    { name: "Utsav Hall", photo: "banquet", kind: "Air-conditioned banquet hall", max: 400, rent: 35000 },
+    { name: "Baithak", photo: "meeting", kind: "Small room for meetings and family functions", max: 60, rent: 8000 },
   ],
   // Price per guest.
   plates: [

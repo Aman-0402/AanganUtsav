@@ -44,3 +44,4 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 - Task 4: Halls, Rooms and Menu pages, small 3D thumbnails (only run on screen), shared WhatsApp helpers.
 - Task 5: Plan page (estimator with sticky estimate card, preselects hall from the link) and Contact page (address, maps, WhatsApp, steps, FAQ).
 - Task 6: pulled the hero camera back and moved the scene right on desktop. Checked at 360, 768, 1280 and 1920 px: no horizontal scroll, no console errors. Checked Halls -> Plan preselect, WhatsApp message, reduced-motion fallback, mobile menu. Entry chunk 115 kB gzip.
+- Section 1 (images): Halls now uses matching placeholder illustrations (`src/assets/placeholders/`, `src/components/PhotoFrame.tsx`, `src/assets/images.ts`) instead of 3D thumbnails. 3D stays on the Home hero only. Rooms and Menu next.
