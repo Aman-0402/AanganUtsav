@@ -83,17 +83,17 @@ function Diya({ x, z, light }: { x: number; z: number; light: boolean }) {
   );
 }
 
-function Rig({ children }: { children: React.ReactNode }) {
+function Rig({ children, base, x }: { children: React.ReactNode; base: number; x: number }) {
   const group = useRef<THREE.Group>(null);
   useFrame(({ camera, pointer, clock }) => {
     if (group.current) group.current.rotation.y = Math.sin(clock.getElapsedTime() * 0.2) * 0.35;
     const pull = Math.min(window.scrollY / 600, 1) * 3;
     camera.position.x += (pointer.x * 1.2 - camera.position.x) * 0.04;
     camera.position.y += (2.4 + pointer.y * 0.5 - camera.position.y) * 0.04;
-    camera.position.z += (9 + pull - camera.position.z) * 0.06;
-    camera.lookAt(0, 1.6, 0);
+    camera.position.z += (base + pull - camera.position.z) * 0.06;
+    camera.lookAt(0, 1.2, 0);
   });
-  return <group ref={group}>{children}</group>;
+  return <group position={[x, 0, 0]}><group ref={group}>{children}</group></group>;
 }
 
 export default function HeroScene({ quality, active }: Props) {
@@ -102,7 +102,7 @@ export default function HeroScene({ quality, active }: Props) {
     <Canvas
       dpr={full ? [1, 2] : [1, 1.5]}
       frameloop={active ? "always" : "never"}
-      camera={{ position: [0, 2.4, 9], fov: 42 }}
+      camera={{ position: [0, 2.4, full ? 13 : 16], fov: 42 }}
       gl={{ antialias: full, powerPreference: "high-performance" }}
       aria-hidden
     >
@@ -110,7 +110,7 @@ export default function HeroScene({ quality, active }: Props) {
       <directionalLight position={[4, 6, 3]} intensity={1.2} color="#ffe0a8" />
       <pointLight position={[0, 3.5, 2]} intensity={25} distance={12} color="#ffc866" />
       <directionalLight position={[-5, 3, -4]} intensity={0.8} color="#4cc3d0" />
-      <Rig>
+      <Rig base={full ? 13 : 16} x={full ? 3.2 : 0}>
         <mesh position={[0, -0.05, 0]}>
           <cylinderGeometry args={[5.2, 5.4, 0.2, 48]} />
           <meshStandardMaterial color="#1f6f5c" roughness={0.9} />

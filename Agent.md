@@ -9,6 +9,10 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 
 - Name, phone, address, halls, food plates, rooms, prices and the "Website by" line: `src/site.ts`.
 - Logic (venue fit, estimates, WhatsApp messages): `src/logic.js`, tested in `test/`.
+- Pages in `src/pages/` (Home, Halls, Rooms, Menu, Plan, Contact), hash routing in `src/router.js`
+  (links look like `/#/halls`). Shared pieces in `src/components/`. 3D in `src/three/`, loaded lazily,
+  with an SVG fallback for reduced motion and no WebGL. Menu dishes, booking steps and FAQ are in
+  `src/site.ts`.
 - Commands: `npm run dev` (port 5184), `npm test`, `npm run check`, `npm run build`.
 - Live: https://aman-0402.github.io/AanganUtsav/
 
@@ -39,3 +43,4 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 - Task 3: Home page with lazy 3D hero (mandap, lawn, diyas, petals), SVG fallback, quality levels. Entry chunk 112 kB gzip, 3D chunk 243 kB gzip loads separately.
 - Task 4: Halls, Rooms and Menu pages, small 3D thumbnails (only run on screen), shared WhatsApp helpers.
 - Task 5: Plan page (estimator with sticky estimate card, preselects hall from the link) and Contact page (address, maps, WhatsApp, steps, FAQ).
+- Task 6: pulled the hero camera back and moved the scene right on desktop. Checked at 360, 768, 1280 and 1920 px: no horizontal scroll, no console errors. Checked Halls -> Plan preselect, WhatsApp message, reduced-motion fallback, mobile menu. Entry chunk 115 kB gzip.
