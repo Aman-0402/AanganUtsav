@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4650"/><stop offset="1" stop-color="#123039"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4d38"/><stop offset="1" stop-color="#2c2017"/></linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#wall)"/>
+  <rect y="400" width="800" height="200" fill="url(#floor)"/>
+  <rect x="520" y="90" width="190" height="210" fill="#e9b26a" stroke="#e0b450" stroke-width="5"/>
+  <line x1="615" y1="90" x2="615" y2="300" stroke="#e0b450" stroke-width="4"/>
+  <rect x="500" y="80" width="26" height="240" fill="#2f6f78"/><rect x="704" y="80" width="26" height="240" fill="#2f6f78"/>
+  <circle cx="170" cy="260" r="80" fill="url(#lamp)"/>
+  <rect x="164" y="270" width="12" height="70" fill="#e0b450"/><polygon points="146,270 194,270 182,236 158,236" fill="#ffe2a0"/>
+  <rect x="120" y="340" width="100" height="70" fill="#5a3a24"/>
+  <rect x="240" y="270" width="320" height="110" rx="10" fill="#6a4228"/>
+  <rect x="250" y="300" width="300" height="140" rx="8" fill="#f1eadb"/>
+  <rect x="250" y="360" width="300" height="80" rx="8" fill="#2f8f9a"/>
+  <rect x="262" y="310" width="110" height="46" rx="10" fill="#fff"/><rect x="428" y="310" width="110" height="46" rx="10" fill="#fff"/>
+  <rect x="240" y="436" width="320" height="22" fill="#4a2e1c"/>
+  <rect x="600" y="440" width="110" height="60" rx="6" fill="#5a3a24"/>
+</svg>

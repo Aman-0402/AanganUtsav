@@ -21,9 +21,9 @@ export const PLACE = {
   ],
   // Price per night.
   rooms: [
-    { name: "Standard AC room", sleeps: 2, price: 1200 },
-    { name: "Deluxe room", sleeps: 2, price: 1800 },
-    { name: "Family suite", sleeps: 4, price: 2800 },
+    { name: "Standard AC room", photo: "roomStandard", sleeps: 2, price: 1200 },
+    { name: "Deluxe room", photo: "roomDeluxe", sleeps: 2, price: 1800 },
+    { name: "Family suite", photo: "roomSuite", sleeps: 4, price: 2800 },
   ],
   menu: [
     { plate: "Veg plate", dishes: ["Paneer main", "Dal", "Seasonal vegetable", "Rice and roti", "Salad and papad", "One sweet"] },

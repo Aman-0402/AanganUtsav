@@ -6,7 +6,8 @@ import { send, values } from "../components/whatsapp";
 import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
 import Reveal from "../components/Reveal";
-import Thumb from "../components/Thumb";
+import PhotoFrame from "../components/PhotoFrame";
+import type { ImageKey } from "../assets/images";
 
 export default function Rooms() {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
@@ -26,7 +27,7 @@ export default function Rooms() {
             <li key={r.name}>
               <Reveal delay={i * 0.08} className="h-full">
                 <GlassCard className="flex h-full flex-col gap-3">
-                  <Thumb kind="room" />
+                  <PhotoFrame name={r.photo as ImageKey} alt={`${r.name}, sleeps ${r.sleeps}`} />
                   <h3 className="font-display text-2xl">{r.name}</h3>
                   <p className="flex items-center gap-2 text-dim"><Users size={18} className="text-gold" aria-hidden />Sleeps {r.sleeps}</p>
                   <p className="mt-auto text-lg"><b className="font-display text-2xl text-gold tabular-nums">{rupees(r.price)}</b> a night</p>
