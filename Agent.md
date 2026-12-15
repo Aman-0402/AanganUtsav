@@ -38,3 +38,4 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 - Task 2: added three, react-three-fiber, drei, motion; dark theme tokens; shell (Header, Footer, StickyBar); six route stubs; `site.ts` gets menu, steps, faq and loses photos.
 - Task 3: Home page with lazy 3D hero (mandap, lawn, diyas, petals), SVG fallback, quality levels. Entry chunk 112 kB gzip, 3D chunk 243 kB gzip loads separately.
 - Task 4: Halls, Rooms and Menu pages, small 3D thumbnails (only run on screen), shared WhatsApp helpers.
+- Task 5: Plan page (estimator with sticky estimate card, preselects hall from the link) and Contact page (address, maps, WhatsApp, steps, FAQ).
