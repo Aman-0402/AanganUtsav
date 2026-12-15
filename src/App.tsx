@@ -40,10 +40,6 @@ export default function App() {
 
   return (
     <>
-      <p className="bg-ink px-4 py-2 text-center text-sm text-white">
-        Sample website. Name, address, halls, rooms and prices are placeholders.
-      </p>
-
       <div className="bg-peacock text-white">
         <div className="toran" aria-hidden />
         <header className="wrap flex items-center justify-between gap-3 py-3">

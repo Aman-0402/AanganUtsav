@@ -18,7 +18,7 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
   push to `origin/main` without waiting to be asked. Applies to everything, including doc-only edits.
 - No `Co-Authored-By` line or any other co-author or tool attribution in commits.
 - Add a log entry below with every change.
-- Keep the "Sample website" banner and `noindex`. No real business's name, prices or photos, no
+- No "Sample website" banner (removed on user's request, 2026-12-16). Keep `noindex`. No real business's name, prices or photos, no
   invented reviews or ratings. No online payment or confirmed booking.
 - This repository is public: no lead data, no secrets.
 
@@ -28,3 +28,5 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
   placeholders.
 - Tightened commit rule: every change or upgrade is logged here, committed and pushed, with no
   co-author or tool attribution.
+- Removed the "Sample website" banner from `src/App.tsx`. `noindex` kept. Page title, meta
+  description and sample address in `src/site.ts` still say "sample".
