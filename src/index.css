@@ -189,3 +189,108 @@ body {
 .glass:hover {
   border-color: oklch(82% 0.13 85 / 0.5);
 }
+
+/* Falling petals. */
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(60px, 110vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, var(--color-marigold), var(--color-gold));
+  animation: petal-fall linear infinite;
+}
+
+/* Shine sweeping over gold buttons. */
+@keyframes shine {
+  0%,
+  60% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, oklch(100% 0 0 / 0.55), transparent);
+  animation: shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Facility icons bounce and glow. */
+.amenity {
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.amenity:hover {
+  transform: translateY(-6px);
+  border-color: oklch(82% 0.13 85 / 0.6);
+}
+
+.amenity-icon {
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.3s, box-shadow 0.3s;
+}
+
+.amenity:hover .amenity-icon {
+  transform: scale(1.18) rotate(-8deg);
+  background-color: oklch(82% 0.13 85 / 0.25);
+  box-shadow: 0 0 30px oklch(82% 0.13 85 / 0.5);
+}
+
+/* Timeline dots pulse. */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(82% 0.13 85 / 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 14px oklch(82% 0.13 85 / 0);
+  }
+}
+
+.timeline-dot {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* Second marquee runs the other way. */
+.marquee-rev .marquee-track {
+  animation-direction: reverse;
+  animation-duration: 52s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals,
+  .btn-gold::after {
+    display: none;
+  }
+
+  .timeline-dot {
+    animation: none;
+  }
+
+  .amenity,
+  .amenity-icon {
+    transition: none;
+  }
+}

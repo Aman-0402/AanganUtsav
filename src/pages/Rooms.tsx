@@ -7,6 +7,7 @@ import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
 import Reveal from "../components/Reveal";
 import PageHero from "../components/PageHero";
+import { Check } from "lucide-react";
 import CtaBand from "../components/CtaBand";
 import PhotoFrame from "../components/PhotoFrame";
 import type { ImageKey } from "../assets/images";
@@ -76,6 +77,13 @@ export default function Rooms() {
           <button className="btn btn-solid col-span-2" type="submit" disabled={!stay}><MessageCircle size={18} aria-hidden />Ask for this room on WhatsApp</button>
         </form>
       </div>
+    </Section>
+    <Section title="In every room" className="bg-gradient-to-b from-transparent via-peacock/20 to-transparent">
+      <ul className="flex flex-wrap gap-3">
+        {PLACE.roomPerks.map((t, i) => (
+          <li key={t}><Reveal delay={i * 0.05}><span className="flex items-center gap-2 rounded-full border border-gold/40 bg-gold/5 px-5 py-3 font-semibold transition-colors hover:bg-gold/15"><Check size={18} className="text-gold" aria-hidden />{t}</span></Reveal></li>
+        ))}
+      </ul>
     </Section>
     <CtaBand title="Guests arriving?" accent="Reserve rooms early." />
     </>

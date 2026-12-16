@@ -13,6 +13,10 @@ import Faq from "../components/Faq";
 import Marquee from "../components/Marquee";
 import Stats from "../components/Stats";
 import Showcase from "../components/Showcase";
+import Amenities from "../components/Amenities";
+import Packages from "../components/Packages";
+import Timeline from "../components/Timeline";
+import Words from "../components/Words";
 import CtaBand from "../components/CtaBand";
 import { useReducedMotion, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
@@ -67,7 +71,7 @@ export default function Home() {
         <m.div style={{ y: textY, opacity: textOpacity }} className="wrap flex min-h-[88svh] flex-col justify-end gap-6 pb-14 pt-20 md:justify-center md:pb-20">
           <p className="w-fit rounded-full border border-gold/50 bg-night/60 px-4 py-1 text-sm font-semibold text-gold">{PLACE.address}</p>
           <h1 className="max-w-3xl font-display text-5xl leading-[1.12] text-balance md:text-7xl xl:text-8xl">
-            Utsav aapka, <span className="text-gold">aangan hamara</span>
+            <Words text="Utsav aapka," start={0.1} /> <Words text="aangan hamara" className="text-gold" start={0.4} />
           </h1>
           <p className="max-w-xl text-lg text-mist/90 md:text-xl">{PLACE.tagline}. See what your function will cost, then ask about the date on WhatsApp.</p>
           <div className="flex flex-wrap gap-3">
@@ -79,6 +83,7 @@ export default function Home() {
       </div>
 
       <Marquee items={PLACE.events} />
+      <div className="marquee-rev"><Marquee items={["Decoration", "Catering", "Music and DJ", "Rooms", "Parking", "Photo corners"]} /></div>
 
       <div className="py-12 md:py-16">
         <Stats items={[
@@ -114,6 +119,18 @@ export default function Home() {
             <Link to="/rooms" className="mt-4 inline-flex items-center gap-1 font-bold text-gold">See rooms<ArrowRight size={16} aria-hidden /></Link>
           </GlassCard></Reveal>
         </div>
+      </Section>
+
+      <Section title="Made for big days" intro="Everything a family needs, from the first lamp to the last dance.">
+        <Amenities />
+      </Section>
+
+      <Section className="bg-gradient-to-b from-transparent via-peacock/20 to-transparent" title="A day at Aangan" intro="How a typical function unfolds with us.">
+        <Timeline />
+      </Section>
+
+      <Section title="Function packages" intro="Starting points for your budget. Every package can be changed.">
+        <Packages />
       </Section>
 
       <Section title="How booking works"><Steps /></Section>

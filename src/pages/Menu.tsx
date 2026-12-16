@@ -55,6 +55,22 @@ export default function Menu() {
         </ul>
       </details>
     </Section>
+    <Section title="Add more to the feast" intro="Starters, live counters, drinks and sweets can be added to any plate. Ask for a quote." className="bg-gradient-to-b from-transparent via-peacock/20 to-transparent">
+      <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {PLACE.extras.map((g, i) => (
+          <li key={g.group}>
+            <Reveal delay={i * 0.08} className="h-full">
+              <GlassCard className="h-full">
+                <h3 className="font-display text-2xl text-gold">{g.group}</h3>
+                <ul className="mt-4 grid gap-2">
+                  {g.items.map((t) => <li key={t} className="flex items-center gap-2"><span className="text-gold" aria-hidden>✦</span>{t}</li>)}
+                </ul>
+              </GlassCard>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </Section>
     <CtaBand title="Hungry guests?" accent="Add food to your plan." />
     </>
   );

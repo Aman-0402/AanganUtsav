@@ -5,6 +5,7 @@ import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
 import Reveal from "../components/Reveal";
 import PageHero from "../components/PageHero";
+import Amenities from "../components/Amenities";
 import CtaBand from "../components/CtaBand";
 import Link from "../components/Link";
 import PhotoFrame from "../components/PhotoFrame";
@@ -33,6 +34,25 @@ export default function Halls() {
           </li>
         ))}
       </ul>
+    </Section>
+    <Section title="What every venue includes" className="bg-gradient-to-b from-transparent via-peacock/20 to-transparent"><Amenities /></Section>
+    <Section title="Compare at a glance">
+      <div className="overflow-x-auto rounded-2xl border border-white/15">
+        <table className="w-full min-w-[34rem] text-left">
+          <caption className="sr-only">Venues compared by capacity, rent and setting</caption>
+          <thead className="bg-white/5 text-sm uppercase tracking-widest text-dim"><tr><th className="p-4">Venue</th><th className="p-4">Guests</th><th className="p-4">Rent a day</th><th className="p-4">Best for</th></tr></thead>
+          <tbody>
+            {PLACE.venues.map((v) => (
+              <tr key={v.name} className="border-t border-white/10 transition-colors hover:bg-gold/10">
+                <th scope="row" className="p-4 font-display text-xl text-gold">{v.name}</th>
+                <td className="p-4 tabular-nums">Up to {v.max}</td>
+                <td className="p-4 tabular-nums">{rupees(v.rent)}</td>
+                <td className="p-4 text-dim">{v.kind}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </Section>
     <CtaBand />
     </>

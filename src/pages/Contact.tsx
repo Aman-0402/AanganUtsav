@@ -4,6 +4,7 @@ import { directions, hello } from "../components/whatsapp";
 import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
 import PageHero from "../components/PageHero";
+import Amenities from "../components/Amenities";
 import CtaBand from "../components/CtaBand";
 import Steps from "../components/Steps";
 import Faq from "../components/Faq";
@@ -25,6 +26,7 @@ export default function Contact() {
           </div>
         </GlassCard>
       </Section>
+      <Section title="What you will find"><Amenities /></Section>
       <Section title="How booking works"><Steps /></Section>
       <Section title="Questions"><Faq /></Section>
       <CtaBand title="Ready to plan?" accent="Start with a date." />

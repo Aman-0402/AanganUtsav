@@ -25,9 +25,42 @@ export const PLACE = {
     { name: "Deluxe room", photo: "roomDeluxe", sleeps: 2, price: 1800 },
     { name: "Family suite", photo: "roomSuite", sleeps: 4, price: 2800 },
   ],
+  roomPerks: ["Air conditioning", "Hot water", "Wi-Fi", "TV", "Fresh linen", "Room service", "Lift", "Early check-in for functions"],
   menu: [
     { plate: "Veg plate", photo: "plateVeg", dishes: [{ name: "Paneer main", photo: "paneer" }, { name: "Dal", photo: "dal" }, { name: "Seasonal vegetable", photo: "vegetable" }, { name: "Rice and roti", photo: "riceRoti" }, { name: "Salad and papad", photo: "salad" }, { name: "One sweet", photo: "sweet" }] },
     { plate: "Non-veg plate", photo: "plateNonVeg", dishes: [{ name: "Chicken curry", photo: "chicken" }, { name: "Dal", photo: "dal" }, { name: "Paneer main", photo: "paneer" }, { name: "Rice and roti", photo: "riceRoti" }, { name: "Salad and papad", photo: "salad" }, { name: "One sweet", photo: "sweet" }] },
+  ],
+  // Sample facilities. `icon` picks the icon in src/components/Amenities.tsx.
+  amenities: [
+    { icon: "snow", title: "Air-conditioned hall", text: "Central AC in Utsav Hall and every room." },
+    { icon: "car", title: "Parking", text: "Space for cars and two-wheelers inside the gate." },
+    { icon: "zap", title: "Power backup", text: "Generator so lights and sound never stop." },
+    { icon: "flower", title: "Decoration", text: "Mandap, flowers, lights and stage with local decorators." },
+    { icon: "chef", title: "In-house catering", text: "Veg and non-veg plates cooked fresh on site." },
+    { icon: "music", title: "Music and DJ", text: "Sound system, stage lights and a dance floor." },
+    { icon: "camera", title: "Photo corners", text: "Backdrops and lit corners for family photos." },
+    { icon: "shield", title: "Safe and staffed", text: "Trained staff, CCTV and a clear exit plan." },
+  ],
+  // Sample bundles. Prices are starting estimates in rupees.
+  packages: [
+    { name: "Intimate", for: "Up to 100 guests", venue: "Baithak or Utsav Hall", from: 38000, items: ["Hall for a day", "Veg plate for all guests", "Basic flower decoration", "Sound system"] },
+    { name: "Grand", for: "Up to 400 guests", venue: "Utsav Hall", from: 175000, items: ["AC banquet hall", "Veg and non-veg plates", "Stage and mandap decoration", "DJ and lights", "Two guest rooms"], popular: true },
+    { name: "Royal", for: "Up to 1000 guests", venue: "Aangan Lawn", from: 410000, items: ["Open lawn with stage", "Full catering with live counters", "Grand mandap and lantern lighting", "DJ, lights and dance floor", "Four guest rooms", "Parking help"] },
+  ],
+  // A function day, hour by hour.
+  day: [
+    { time: "Morning", title: "Setup", text: "Decorators dress the mandap and the lawn." },
+    { time: "Afternoon", title: "Rituals", text: "Haldi, mehndi or tilak in the shade of the hall." },
+    { time: "Evening", title: "Lights on", text: "Lanterns and diyas glow, guests arrive." },
+    { time: "Night", title: "Pheras and feast", text: "The ceremony, then dinner served fresh." },
+    { time: "Late", title: "Music and dance", text: "DJ, dance floor and photos till the end." },
+  ],
+  // Extra items you can add to any plate. Names only, no prices.
+  extras: [
+    { group: "Starters", items: ["Paneer tikka", "Veg spring roll", "Hara bhara kabab", "Chicken tikka", "Fish fingers", "Soup of the day"] },
+    { group: "Live counters", items: ["Chaat", "Pasta", "Tawa tikki", "Dosa", "Jalebi and rabri", "Hot tea and coffee"] },
+    { group: "Drinks", items: ["Welcome drink", "Jaljeera", "Lassi", "Cold coffee", "Fresh lime soda", "Packaged water"] },
+    { group: "Sweets", items: ["Gulab jamun", "Rasmalai", "Moong dal halwa", "Ice cream", "Kheer", "Fruit platter"] },
   ],
   steps: [
     { title: "Check a date", text: "Pick your function, guests and food on the Plan page to see an estimate." },
