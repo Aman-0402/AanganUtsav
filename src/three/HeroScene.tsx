@@ -4,6 +4,7 @@ import { Environment, Lightformer, Stars } from "@react-three/drei";
 import * as THREE from "three";
 import Mandap from "./scene/Mandap";
 import Shadowed from "./scene/Shadowed";
+import { DiyaPath, LanternRing, Moon, Rangoli, Trees } from "./scene/Decor";
 import { carpetTexture, grassTexture } from "./scene/textures";
 
 type Props = { quality: "full" | "lite"; active: boolean };
@@ -87,6 +88,7 @@ export default function HeroScene({ quality, active }: Props) {
     >
       <color attach="background" args={[SKY]} />
       <fog attach="fog" args={[SKY, 18, 46]} />
+      <Moon />
       <Stars radius={70} depth={30} count={full ? 1400 : 500} factor={3.2} fade speed={0.5} />
 
       {/* Soft image-based light without any download: a few light panels. */}
@@ -103,9 +105,13 @@ export default function HeroScene({ quality, active }: Props) {
       />
       <pointLight position={[0, 4.2, 3.5]} intensity={full ? 80 : 55} distance={16} color="#ffc27a" />
 
-      <Rig base={full ? 15 : 23} x={full ? 4.6 : 0} lookY={full ? 1.8 : -1.2}>
+      <Rig base={full ? 15 : 23} x={full ? 5.2 : 0} lookY={full ? 1.8 : -1.2}>
         <Ground />
         <Shadowed enabled={full}><Mandap light={full} dense={full} /></Shadowed>
+        <Rangoli />
+        <DiyaPath light={full} />
+        <LanternRing dense={full} />
+        <Trees count={full ? 16 : 10} />
         <Petals count={full ? 70 : 26} />
       </Rig>
     </Canvas>

@@ -48,3 +48,4 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 - Section 2 (images): Rooms uses matching placeholder illustrations (standard, deluxe, suite). Removed the unused 3D thumbnail code (`Thumb.tsx`, `ThumbScene.tsx`). Menu next.
 - Section 3 (images): Menu uses matching placeholder plate illustrations (veg thali, non-veg plate). All non-hero pages are now free of 3D. Realistic hero scene still pending.
 - Hero part 1: detailed 3D mandap (banded pillars, canopy, thrones, marigold garlands, havan flame, flower pots), textured lawn, carpet, stars, fog, light panels. Files in `src/three/scene/`. Added `@react-three/postprocessing` (used in part 3). Entry chunk 119 kB gzip.
+- Hero part 2: lantern posts with fairy lights, lit diyas along the carpet, rangoli, back-half tree line, moon (`src/three/scene/Decor.tsx`). Scene moved right on desktop to clear the headline.
