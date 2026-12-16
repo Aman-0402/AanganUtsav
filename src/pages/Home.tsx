@@ -11,7 +11,8 @@ import Reveal from "../components/Reveal";
 import Steps from "../components/Steps";
 import Faq from "../components/Faq";
 import Marquee from "../components/Marquee";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion, useScroll, useTransform } from "motion/react";
+import * as m from "motion/react-m";
 
 const HeroScene = lazy(() => import("../three/HeroScene"));
 
@@ -19,6 +20,17 @@ export default function Home() {
   const quality = useQuality();
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  // Start the 3D only after the page is idle, so text and buttons are usable first.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const start = () => setReady(true);
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(start, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = globalThis.setTimeout(start, 1200);
+    return () => globalThis.clearTimeout(id);
+  }, []);
   useEffect(() => {
     if (!box.current) return;
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
@@ -39,7 +51,7 @@ export default function Home() {
     <>
       <div ref={box} className="relative isolate min-h-[88svh] overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          {quality === "off" ? (
+          {quality === "off" || !ready ? (
             <HeroFallback />
           ) : (
             <Suspense fallback={<HeroFallback />}>
@@ -49,7 +61,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-r from-night/80 via-night/20 to-transparent max-md:hidden" />
         </div>
-        <motion.div style={{ y: textY, opacity: textOpacity }} className="wrap flex min-h-[88svh] flex-col justify-end gap-6 pb-14 pt-20 md:justify-center md:pb-20">
+        <m.div style={{ y: textY, opacity: textOpacity }} className="wrap flex min-h-[88svh] flex-col justify-end gap-6 pb-14 pt-20 md:justify-center md:pb-20">
           <p className="w-fit rounded-full border border-gold/50 bg-night/60 px-4 py-1 text-sm font-semibold text-gold">{PLACE.address}</p>
           <h1 className="max-w-3xl font-display text-5xl leading-[1.12] text-balance md:text-7xl xl:text-8xl">
             Utsav aapka, <span className="text-gold">aangan hamara</span>
@@ -60,7 +72,7 @@ export default function Home() {
             <Link to="/halls" className="btn text-lg">See the halls</Link>
           </div>
           <p className="sr-only">A decorated marriage mandap on a lawn lit by oil lamps, with marigold petals falling.</p>
-        </motion.div>
+        </m.div>
       </div>
 
       <Marquee items={PLACE.events} />

@@ -25,14 +25,14 @@ function make(size: number, draw: (g: CanvasRenderingContext2D, s: number) => vo
 }
 
 export const grassTexture = () =>
-  make(512, (g, s) => {
+  make(256, (g, s) => {
     const r = rng(7);
     g.fillStyle = "#1a4f3c";
     g.fillRect(0, 0, s, s);
-    for (let i = 0; i < 9000; i++) {
+    for (let i = 0; i < 2600; i++) {
       const l = 22 + r() * 22;
       g.strokeStyle = `hsl(${140 + r() * 25} ${38 + r() * 20}% ${l}%)`;
-      const x = r() * s, y = r() * s, len = 4 + r() * 9, a = -Math.PI / 2 + (r() - 0.5) * 0.9;
+      const x = r() * s, y = r() * s, len = 3 + r() * 6, a = -Math.PI / 2 + (r() - 0.5) * 0.9;
       g.beginPath();
       g.moveTo(x, y);
       g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);

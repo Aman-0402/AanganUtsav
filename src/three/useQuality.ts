@@ -5,13 +5,18 @@ export type Quality = "full" | "lite" | "off";
 function detect(): Quality {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "off";
   try {
-    const c = document.createElement("canvas");
-    if (!(c.getContext("webgl2") || c.getContext("webgl"))) return "off";
+    const gl = (document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl")) as WebGLRenderingContext | null;
+    if (!gl) return "off";
+    // Software rendering (no real GPU) is too slow for the 3D scene, so use the flat hero.
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) return "off";
   } catch {
     return "off";
   }
+  // Phones and tablets get the light flat hero: 3D costs them seconds of blocked main thread.
   const fine = window.matchMedia("(pointer: fine)").matches;
-  return fine && window.innerWidth >= 1024 ? "full" : "lite";
+  return fine && window.innerWidth >= 1024 ? "full" : "off";
 }
 
 /** "off" until the browser is checked, so the SVG fallback shows first and the 3D loads after. */

@@ -1,8 +1,8 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, Stars } from "@react-three/drei";
-import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
+import Effects from "./scene/Effects";
 import Mandap from "./scene/Mandap";
 import Shadowed from "./scene/Shadowed";
 import { DiyaPath, LanternRing, Moon, Rangoli, Trees } from "./scene/Decor";
@@ -90,10 +90,10 @@ export default function HeroScene({ quality, active }: Props) {
       <color attach="background" args={[SKY]} />
       <fog attach="fog" args={[SKY, 18, 46]} />
       <Moon />
-      <Stars radius={70} depth={30} count={full ? 1400 : 500} factor={3.2} fade speed={0.5} />
+      <Stars radius={70} depth={30} count={full ? 900 : 400} factor={3.2} fade speed={0.5} />
 
       {/* Soft image-based light without any download: a few light panels. */}
-      <Environment resolution={full ? 128 : 64}>
+      <Environment resolution={64}>
         <Lightformer form="rect" intensity={1.6} color="#8fd3e0" position={[0, 6, -6]} scale={[12, 4, 1]} />
         <Lightformer form="rect" intensity={2.4} color="#ffb766" position={[6, 2, 5]} scale={[6, 4, 1]} />
         <Lightformer form="rect" intensity={1.2} color="#ffd9a0" position={[-6, 3, 4]} scale={[5, 3, 1]} />
@@ -101,7 +101,7 @@ export default function HeroScene({ quality, active }: Props) {
       <ambientLight intensity={0.6} color="#8fc4d0" />
       <directionalLight
         position={[-6, 12, 8]} intensity={2.4} color="#d6e6ff" castShadow={full}
-        shadow-mapSize={[1024, 1024]} shadow-camera-left={-9} shadow-camera-right={9}
+        shadow-mapSize={[512, 512]} shadow-camera-left={-9} shadow-camera-right={9}
         shadow-camera-top={9} shadow-camera-bottom={-9} shadow-bias={-0.0004}
       />
       <pointLight position={[0, 4.2, 3.5]} intensity={full ? 80 : 55} distance={16} color="#ffc27a" />
@@ -113,15 +113,10 @@ export default function HeroScene({ quality, active }: Props) {
         <DiyaPath light={full} />
         <LanternRing dense={full} />
         <Trees count={full ? 16 : 10} />
-        <Petals count={full ? 70 : 26} />
+        <Petals count={full ? 48 : 20} />
       </Rig>
 
-      {full && (
-        <EffectComposer multisampling={0}>
-          <Bloom intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.25} mipmapBlur />
-          <Vignette offset={0.25} darkness={0.65} />
-        </EffectComposer>
-      )}
+      {full && <Effects />}
     </Canvas>
   );
 }
