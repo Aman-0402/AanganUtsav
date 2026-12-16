@@ -11,6 +11,9 @@ import Reveal from "../components/Reveal";
 import Steps from "../components/Steps";
 import Faq from "../components/Faq";
 import Marquee from "../components/Marquee";
+import Stats from "../components/Stats";
+import Showcase from "../components/Showcase";
+import Mandala from "../components/Mandala";
 import { useReducedMotion, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 
@@ -77,7 +80,20 @@ export default function Home() {
 
       <Marquee items={PLACE.events} />
 
-      <Section title="Everything for your function" intro="One place for the lawn, the hall, the food and rooms for guests.">
+      <div className="py-12 md:py-16">
+        <Stats items={[
+          { value: biggest, suffix: "+", label: "Guests in the lawn" },
+          { value: PLACE.venues.length, label: "Venues" },
+          { value: plates[0].price, prefix: "Rs ", label: "Plate from" },
+          { value: cheapestRoom, prefix: "Rs ", label: "Room a night" },
+        ]} />
+      </div>
+
+      <Section title="Pick your venue" intro="Lawn under the stars or a cool banquet hall. Each one shows what it holds and what it costs.">
+        <Showcase />
+      </Section>
+
+      <Section className="relative overflow-hidden bg-gradient-to-b from-transparent via-peacock/25 to-transparent" title="Everything for your function" intro="One place for the lawn, the hall, the food and rooms for guests.">
         <div className="grid gap-4 md:grid-cols-3">
           <Reveal className="h-full"><GlassCard className="h-full">
             <Landmark className="text-gold" size={32} aria-hidden />
@@ -102,6 +118,19 @@ export default function Home() {
 
       <Section title="How booking works"><Steps /></Section>
       <Section title="Questions"><Faq /></Section>
+
+      <section className="relative isolate overflow-hidden border-t border-gold/30 bg-gradient-to-br from-peacock via-night-2 to-night py-20 md:py-28">
+        <Mandala spin className="absolute -right-24 -top-24 -z-10 size-[28rem] text-gold/20 md:size-[40rem]" />
+        <Mandala spin className="absolute -bottom-32 -left-24 -z-10 size-[22rem] text-marigold/15" />
+        <div className="wrap text-center">
+          <h2 className="mx-auto max-w-3xl font-display text-4xl text-balance md:text-6xl">Your date is waiting. <span className="text-gold">Ask us today.</span></h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-mist/80">Plan the guests and food, see the estimate, then send it on WhatsApp.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/plan" className="btn btn-gold text-lg">Check a date<ArrowRight size={18} aria-hidden /></Link>
+            <Link to="/contact" className="btn text-lg">Visit us</Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
