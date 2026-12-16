@@ -1,22 +1,22 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { Environment, Lightformer, Stars } from "@react-three/drei";
 import * as THREE from "three";
+import Mandap from "./scene/Mandap";
+import Shadowed from "./scene/Shadowed";
+import { carpetTexture, grassTexture } from "./scene/textures";
 
 type Props = { quality: "full" | "lite"; active: boolean };
 
-const GOLD = "#e8c065";
-const MARIGOLD = "#f0a030";
-const PILLARS: [number, number][] = [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]];
-const DIYAS: [number, number][] = [[-3.4, 1.2], [-2.2, 2.6], [0, 3.2], [2.2, 2.6], [3.4, 1.2]];
-
+const SKY = "#04121a";
 const frac = (n: number) => n - Math.floor(n);
 
 function Petals({ count }: { count: number }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const seeds = useMemo(
     () => Array.from({ length: count }, (_, i) => ({
-      x: frac(Math.sin(i * 12.9898) * 43758.5453) * 9 - 4.5,
-      z: frac(Math.sin(i * 78.233) * 12345.6789) * 6 - 3,
+      x: frac(Math.sin(i * 12.9898) * 43758.5453) * 10 - 5,
+      z: frac(Math.sin(i * 78.233) * 12345.6789) * 8 - 3,
       speed: 0.25 + ((i * 7) % 10) / 40,
       phase: i * 0.7,
     })),
@@ -26,7 +26,7 @@ function Petals({ count }: { count: number }) {
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
     seeds.forEach((s, i) => {
-      const y = 5 - ((t * s.speed + s.phase) % 6);
+      const y = 6 - ((t * s.speed + s.phase) % 6.5);
       dummy.position.set(s.x + Math.sin(t + s.phase) * 0.4, y, s.z);
       dummy.rotation.set(t + s.phase, t * 0.7, 0);
       dummy.updateMatrix();
@@ -37,61 +37,39 @@ function Petals({ count }: { count: number }) {
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, count]}>
       <circleGeometry args={[0.09, 5]} />
-      <meshBasicMaterial color={MARIGOLD} side={THREE.DoubleSide} />
+      <meshBasicMaterial color="#f0a030" side={THREE.DoubleSide} />
     </instancedMesh>
   );
 }
 
-function Mandap() {
+function Ground() {
+  const grass = useMemo(grassTexture, []);
+  const carpet = useMemo(() => {
+    const t = carpetTexture();
+    t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(1, 4);
+    return t;
+  }, []);
   return (
-    <group position={[0, 0.1, 0]}>
-      {PILLARS.map(([x, z]) => (
-        <mesh key={`${x}${z}`} position={[x, 1.4, z]}>
-          <cylinderGeometry args={[0.1, 0.13, 2.8, 12]} />
-          <meshStandardMaterial color={GOLD} metalness={0.7} roughness={0.3} />
-        </mesh>
-      ))}
-      <mesh position={[0, 3.3, 0]} rotation={[0, Math.PI / 4, 0]}>
-        <coneGeometry args={[2.9, 1.3, 4]} />
-        <meshStandardMaterial color="#1c5560" metalness={0.3} roughness={0.5} />
-      </mesh>
-      <mesh position={[0, 2.75, 0]} rotation={[Math.PI / 2, 0, Math.PI / 4]}>
-        <torusGeometry args={[2.12, 0.07, 8, 4]} />
-        <meshStandardMaterial color={MARIGOLD} emissive={MARIGOLD} emissiveIntensity={0.35} />
-      </mesh>
-      <mesh position={[0, 0.55, 0]}>
-        <boxGeometry args={[1.2, 0.5, 1.2]} />
-        <meshStandardMaterial color="#7a2a3a" roughness={0.7} />
-      </mesh>
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.04, 0]}><circleGeometry args={[60, 48]} /><meshStandardMaterial color="#071d1b" roughness={1} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><circleGeometry args={[7.2, 72]} /><meshStandardMaterial map={grass} roughness={0.95} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}><torusGeometry args={[7.2, 0.1, 8, 96]} /><meshStandardMaterial color="#d8cdb4" roughness={0.6} /></mesh>
+      {/* Red carpet from the front of the lawn to the mandap steps. */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 5]}><planeGeometry args={[1.5, 5.2]} /><meshStandardMaterial map={carpet} roughness={0.95} /></mesh>
     </group>
   );
 }
 
-function Diya({ x, z, light }: { x: number; z: number; light: boolean }) {
-  return (
-    <group position={[x, 0.15, z]}>
-      <mesh>
-        <sphereGeometry args={[0.2, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
-        <meshStandardMaterial color="#b55a2a" roughness={0.6} />
-      </mesh>
-      <mesh position={[0, 0.16, 0]}>
-        <coneGeometry args={[0.05, 0.2, 8]} />
-        <meshBasicMaterial color="#ffd36b" />
-      </mesh>
-      {light && <pointLight position={[0, 0.4, 0]} intensity={2.2} distance={4} color="#ffb347" />}
-    </group>
-  );
-}
-
-function Rig({ children, base, x }: { children: React.ReactNode; base: number; x: number }) {
+function Rig({ children, base, x, lookY }: { children: React.ReactNode; base: number; x: number; lookY: number }) {
   const group = useRef<THREE.Group>(null);
   useFrame(({ camera, pointer, clock }) => {
-    if (group.current) group.current.rotation.y = Math.sin(clock.getElapsedTime() * 0.2) * 0.35;
+    if (group.current) group.current.rotation.y = Math.sin(clock.getElapsedTime() * 0.2) * 0.3;
     const pull = Math.min(window.scrollY / 600, 1) * 3;
     camera.position.x += (pointer.x * 1.2 - camera.position.x) * 0.04;
-    camera.position.y += (2.4 + pointer.y * 0.5 - camera.position.y) * 0.04;
+    camera.position.y += (3.2 + pointer.y * 0.5 - camera.position.y) * 0.04;
     camera.position.z += (base + pull - camera.position.z) * 0.06;
-    camera.lookAt(0, 1.2, 0);
+    camera.lookAt(0, lookY, 0);
   });
   return <group position={[x, 0, 0]}><group ref={group}>{children}</group></group>;
 }
@@ -100,23 +78,34 @@ export default function HeroScene({ quality, active }: Props) {
   const full = quality === "full";
   return (
     <Canvas
+      shadows={full}
       dpr={full ? [1, 2] : [1, 1.5]}
       frameloop={active ? "always" : "never"}
-      camera={{ position: [0, 2.4, full ? 13 : 16], fov: 42 }}
+      camera={{ position: [0, 3.2, full ? 15 : 23], fov: 40 }}
       gl={{ antialias: full, powerPreference: "high-performance" }}
       aria-hidden
     >
-      <ambientLight intensity={0.55} color="#9fd2d8" />
-      <directionalLight position={[4, 6, 3]} intensity={1.2} color="#ffe0a8" />
-      <pointLight position={[0, 3.5, 2]} intensity={25} distance={12} color="#ffc866" />
-      <directionalLight position={[-5, 3, -4]} intensity={0.8} color="#4cc3d0" />
-      <Rig base={full ? 13 : 16} x={full ? 3.2 : 0}>
-        <mesh position={[0, -0.05, 0]}>
-          <cylinderGeometry args={[5.2, 5.4, 0.2, 48]} />
-          <meshStandardMaterial color="#1f6f5c" roughness={0.9} />
-        </mesh>
-        <Mandap />
-        {DIYAS.map(([x, z]) => <Diya key={`${x}${z}`} x={x} z={z} light={full} />)}
+      <color attach="background" args={[SKY]} />
+      <fog attach="fog" args={[SKY, 18, 46]} />
+      <Stars radius={70} depth={30} count={full ? 1400 : 500} factor={3.2} fade speed={0.5} />
+
+      {/* Soft image-based light without any download: a few light panels. */}
+      <Environment resolution={full ? 128 : 64}>
+        <Lightformer form="rect" intensity={1.6} color="#8fd3e0" position={[0, 6, -6]} scale={[12, 4, 1]} />
+        <Lightformer form="rect" intensity={2.4} color="#ffb766" position={[6, 2, 5]} scale={[6, 4, 1]} />
+        <Lightformer form="rect" intensity={1.2} color="#ffd9a0" position={[-6, 3, 4]} scale={[5, 3, 1]} />
+      </Environment>
+      <ambientLight intensity={0.6} color="#8fc4d0" />
+      <directionalLight
+        position={[-6, 12, 8]} intensity={2.4} color="#d6e6ff" castShadow={full}
+        shadow-mapSize={[1024, 1024]} shadow-camera-left={-9} shadow-camera-right={9}
+        shadow-camera-top={9} shadow-camera-bottom={-9} shadow-bias={-0.0004}
+      />
+      <pointLight position={[0, 4.2, 3.5]} intensity={full ? 80 : 55} distance={16} color="#ffc27a" />
+
+      <Rig base={full ? 15 : 23} x={full ? 4.6 : 0} lookY={full ? 1.8 : -1.2}>
+        <Ground />
+        <Shadowed enabled={full}><Mandap light={full} dense={full} /></Shadowed>
         <Petals count={full ? 70 : 26} />
       </Rig>
     </Canvas>
