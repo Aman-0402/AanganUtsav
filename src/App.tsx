@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import ScrollProgress from "./components/ScrollProgress";
 import { useRoute } from "./useRoute";
 import { PLACE } from "./site";
 import Header from "./components/Header";
@@ -24,6 +26,7 @@ export default function App() {
   const { path } = useRoute();
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
+  const reduce = useReducedMotion();
   const { title, Page } = PAGES[path] ?? PAGES["/"];
 
   useEffect(() => {
@@ -36,9 +39,12 @@ export default function App() {
   return (
     <>
       <a href="#main" className="sr-only-skip btn btn-solid" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>Skip to content</a>
+      <ScrollProgress />
       <Header path={path} />
       <main id="main" ref={main} tabIndex={-1} className="outline-none">
-        <Page />
+        <motion.div key={path} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: "easeOut" }}>
+          <Page />
+        </motion.div>
       </main>
       <Footer />
       <StickyBar />

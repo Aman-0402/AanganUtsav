@@ -10,6 +10,8 @@ import GlassCard from "../components/GlassCard";
 import Reveal from "../components/Reveal";
 import Steps from "../components/Steps";
 import Faq from "../components/Faq";
+import Marquee from "../components/Marquee";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 const HeroScene = lazy(() => import("../three/HeroScene"));
 
@@ -23,6 +25,11 @@ export default function Home() {
     io.observe(box.current);
     return () => io.disconnect();
   }, []);
+
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const textY = useTransform(scrollY, [0, 500], [0, reduce ? 0 : -70]);
+  const textOpacity = useTransform(scrollY, [0, 420], [1, reduce ? 1 : 0.15]);
 
   const biggest = Math.max(...PLACE.venues.map((v) => v.max));
   const cheapestRoom = Math.min(...PLACE.rooms.map((r) => r.price));
@@ -42,7 +49,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-r from-night/80 via-night/20 to-transparent max-md:hidden" />
         </div>
-        <div className="wrap flex min-h-[88svh] flex-col justify-end gap-6 pb-14 pt-20 md:justify-center md:pb-20">
+        <motion.div style={{ y: textY, opacity: textOpacity }} className="wrap flex min-h-[88svh] flex-col justify-end gap-6 pb-14 pt-20 md:justify-center md:pb-20">
           <p className="w-fit rounded-full border border-gold/50 bg-night/60 px-4 py-1 text-sm font-semibold text-gold">{PLACE.address}</p>
           <h1 className="max-w-3xl font-display text-5xl leading-[1.12] text-balance md:text-7xl xl:text-8xl">
             Utsav aapka, <span className="text-gold">aangan hamara</span>
@@ -53,8 +60,10 @@ export default function Home() {
             <Link to="/halls" className="btn text-lg">See the halls</Link>
           </div>
           <p className="sr-only">A decorated marriage mandap on a lawn lit by oil lamps, with marigold petals falling.</p>
-        </div>
+        </motion.div>
       </div>
+
+      <Marquee items={PLACE.events} />
 
       <Section title="Everything for your function" intro="One place for the lawn, the hall, the food and rooms for guests.">
         <div className="grid gap-4 md:grid-cols-3">

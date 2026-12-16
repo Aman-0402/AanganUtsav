@@ -1,6 +1,7 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, Stars } from "@react-three/drei";
+import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 import Mandap from "./scene/Mandap";
 import Shadowed from "./scene/Shadowed";
@@ -114,6 +115,13 @@ export default function HeroScene({ quality, active }: Props) {
         <Trees count={full ? 16 : 10} />
         <Petals count={full ? 70 : 26} />
       </Rig>
+
+      {full && (
+        <EffectComposer multisampling={0}>
+          <Bloom intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.25} mipmapBlur />
+          <Vignette offset={0.25} darkness={0.65} />
+        </EffectComposer>
+      )}
     </Canvas>
   );
 }

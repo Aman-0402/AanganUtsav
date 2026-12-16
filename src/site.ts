@@ -26,8 +26,8 @@ export const PLACE = {
     { name: "Family suite", photo: "roomSuite", sleeps: 4, price: 2800 },
   ],
   menu: [
-    { plate: "Veg plate", photo: "plateVeg", dishes: ["Paneer main", "Dal", "Seasonal vegetable", "Rice and roti", "Salad and papad", "One sweet"] },
-    { plate: "Non-veg plate", photo: "plateNonVeg", dishes: ["Chicken curry", "Dal", "Paneer main", "Rice and roti", "Salad and papad", "One sweet"] },
+    { plate: "Veg plate", photo: "plateVeg", dishes: [{ name: "Paneer main", photo: "paneer" }, { name: "Dal", photo: "dal" }, { name: "Seasonal vegetable", photo: "vegetable" }, { name: "Rice and roti", photo: "riceRoti" }, { name: "Salad and papad", photo: "salad" }, { name: "One sweet", photo: "sweet" }] },
+    { plate: "Non-veg plate", photo: "plateNonVeg", dishes: [{ name: "Chicken curry", photo: "chicken" }, { name: "Dal", photo: "dal" }, { name: "Paneer main", photo: "paneer" }, { name: "Rice and roti", photo: "riceRoti" }, { name: "Salad and papad", photo: "salad" }, { name: "One sweet", photo: "sweet" }] },
   ],
   steps: [
     { title: "Check a date", text: "Pick your function, guests and food on the Plan page to see an estimate." },

@@ -7,6 +7,7 @@ import Reveal from "../components/Reveal";
 import Link from "../components/Link";
 import PhotoFrame from "../components/PhotoFrame";
 import type { ImageKey } from "../assets/images";
+import { commonsUrl, DISH_CREDITS, DISH_IMAGES, type DishKey } from "../assets/dishImages";
 
 export default function Menu() {
   return (
@@ -19,13 +20,18 @@ export default function Menu() {
             <li key={m.plate}>
               <Reveal delay={i * 0.08} className="h-full">
                 <GlassCard className="h-full">
-                  <PhotoFrame name={m.photo as ImageKey} alt={`${m.plate}: ${m.dishes.join(", ")}`} className="mb-5" />
+                  <PhotoFrame name={m.photo as ImageKey} alt={`${m.plate}: ${m.dishes.map((d) => d.name).join(", ")}`} className="mb-5" />
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="flex items-center gap-3 font-display text-3xl"><Icon className="text-gold" aria-hidden />{m.plate}</h3>
                     <p className="text-right font-display text-3xl text-gold tabular-nums">{rupees(price)}<span className="block font-sans text-sm text-dim">per guest</span></p>
                   </div>
                   <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                    {m.dishes.map((d) => <li key={d} className="rounded-lg bg-white/5 px-3 py-2">{d}</li>)}
+                    {m.dishes.map((d) => (
+                      <li key={d.name} className="flex items-center gap-3 rounded-lg bg-white/5 p-2 pr-3">
+                        <img src={DISH_IMAGES[d.photo as DishKey]} alt="" width={48} height={48} loading="lazy" className="size-12 shrink-0 rounded-md object-cover" />
+                        {d.name}
+                      </li>
+                    ))}
                   </ul>
                 </GlassCard>
               </Reveal>
@@ -35,6 +41,15 @@ export default function Menu() {
       </ul>
       <p className="mt-6 text-dim">Menu items are examples and can change. Final menu is agreed when you enquire.</p>
       <Link to="/plan" className="btn btn-gold mt-5">Add food to your estimate</Link>
+      <details className="mt-8 text-sm text-dim">
+        <summary className="cursor-pointer font-semibold">Photo credits</summary>
+        <p className="mt-2">Dish photos are free-licence images from Wikimedia Commons, cropped and resized.</p>
+        <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+          {DISH_CREDITS.map((c) => (
+            <li key={c.key}>{c.dish}: <a className="underline" href={commonsUrl(c.title)} target="_blank" rel="noreferrer">{c.title.replace(/\.[a-z]+$/i, "")}</a> by {c.author}, <a className="underline" href={c.licenceUrl} target="_blank" rel="noreferrer">{c.licence}</a></li>
+          ))}
+        </ul>
+      </details>
     </Section>
   );
 }
