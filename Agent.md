@@ -46,3 +46,4 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 - Task 6: pulled the hero camera back and moved the scene right on desktop. Checked at 360, 768, 1280 and 1920 px: no horizontal scroll, no console errors. Checked Halls -> Plan preselect, WhatsApp message, reduced-motion fallback, mobile menu. Entry chunk 115 kB gzip.
 - Section 1 (images): Halls now uses matching placeholder illustrations (`src/assets/placeholders/`, `src/components/PhotoFrame.tsx`, `src/assets/images.ts`) instead of 3D thumbnails. 3D stays on the Home hero only. Rooms and Menu next.
 - Section 2 (images): Rooms uses matching placeholder illustrations (standard, deluxe, suite). Removed the unused 3D thumbnail code (`Thumb.tsx`, `ThumbScene.tsx`). Menu next.
+- Section 3 (images): Menu uses matching placeholder plate illustrations (veg thali, non-veg plate). All non-hero pages are now free of 3D. Realistic hero scene still pending.

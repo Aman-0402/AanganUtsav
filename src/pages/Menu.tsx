@@ -5,6 +5,8 @@ import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
 import Reveal from "../components/Reveal";
 import Link from "../components/Link";
+import PhotoFrame from "../components/PhotoFrame";
+import type { ImageKey } from "../assets/images";
 
 export default function Menu() {
   return (
@@ -17,6 +19,7 @@ export default function Menu() {
             <li key={m.plate}>
               <Reveal delay={i * 0.08} className="h-full">
                 <GlassCard className="h-full">
+                  <PhotoFrame name={m.photo as ImageKey} alt={`${m.plate}: ${m.dishes.join(", ")}`} className="mb-5" />
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="flex items-center gap-3 font-display text-3xl"><Icon className="text-gold" aria-hidden />{m.plate}</h3>
                     <p className="text-right font-display text-3xl text-gold tabular-nums">{rupees(price)}<span className="block font-sans text-sm text-dim">per guest</span></p>
