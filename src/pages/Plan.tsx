@@ -4,6 +4,7 @@ import { PLACE } from "../site";
 import { fittingVenues, functionEstimate, functionMessage, rupees } from "../logic.js";
 import { useRoute } from "../useRoute";
 import { send, values } from "../components/whatsapp";
+import PageHero from "../components/PageHero";
 import Section from "../components/Section";
 
 type Venue = (typeof PLACE.venues)[number];
@@ -25,7 +26,9 @@ export default function Plan() {
   const total = venue ? functionEstimate(venue, plate, count) : 0;
 
   return (
-    <Section title="Plan your function" intro="Choose your function, guests and food. The estimate updates as you type. Send it on WhatsApp to ask about your date.">
+    <>
+    <PageHero eyebrow="Estimate" title={<>Plan your <span className="text-gold">function</span></>} intro="Choose your function, guests and food. The estimate updates as you type. Send it on WhatsApp to ask about your date." />
+    <Section>
       <form
         className="grid items-start gap-8 lg:grid-cols-[1.3fr_1fr]"
         onSubmit={(e) => {
@@ -58,7 +61,7 @@ export default function Plan() {
           </label>
         </div>
 
-        <aside className="glass grid gap-4 rounded-2xl p-5 sm:p-7 lg:sticky lg:top-28" aria-live="polite">
+        <aside className="glass grid border-gold/40 shadow-[0_30px_80px_-30px_oklch(82%_0.13_85/0.45)] gap-4 rounded-2xl p-5 sm:p-7 lg:sticky lg:top-28" aria-live="polite">
           {venue ? (
             <>
               <p className="text-dim">Estimate</p>
@@ -75,5 +78,6 @@ export default function Plan() {
         </aside>
       </form>
     </Section>
+    </>
   );
 }

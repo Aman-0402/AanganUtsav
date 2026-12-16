@@ -4,19 +4,23 @@ import { rupees } from "../logic.js";
 import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
 import Reveal from "../components/Reveal";
+import PageHero from "../components/PageHero";
+import CtaBand from "../components/CtaBand";
 import Link from "../components/Link";
 import PhotoFrame from "../components/PhotoFrame";
 import type { ImageKey } from "../assets/images";
 
 export default function Halls() {
   return (
-    <Section title="Lawn and halls" intro="Pick the space that fits your guest list. Rent is per day, food and decoration are extra.">
+    <>
+    <PageHero eyebrow="Venues" title={<>Lawn and <span className="text-gold">halls</span></>} intro="Pick the space that fits your guest list. Rent is per day, food and decoration are extra." />
+    <Section className="bg-gradient-to-b from-transparent via-peacock/20 to-transparent">
       <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {PLACE.venues.map((v, i) => (
           <li key={v.name}>
             <Reveal delay={i * 0.08} className="h-full">
               <GlassCard className="flex h-full flex-col gap-4">
-                <PhotoFrame name={v.photo as ImageKey} alt={`${v.name}: ${v.kind}`} />
+                <div className="group relative overflow-hidden rounded-xl"><PhotoFrame name={v.photo as ImageKey} alt={`${v.name}: ${v.kind}`} className="transition-transform duration-700 group-hover:scale-105" /><span className="absolute right-3 top-3 rounded-full bg-gold px-3 py-1 text-sm font-bold text-night">Up to {v.max}</span></div>
                 <div>
                   <h3 className="font-display text-3xl">{v.name}</h3>
                   <p className="text-dim">{v.kind}</p>
@@ -30,5 +34,7 @@ export default function Halls() {
         ))}
       </ul>
     </Section>
+    <CtaBand />
+    </>
   );
 }

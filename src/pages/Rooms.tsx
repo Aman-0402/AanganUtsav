@@ -6,6 +6,8 @@ import { send, values } from "../components/whatsapp";
 import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
 import Reveal from "../components/Reveal";
+import PageHero from "../components/PageHero";
+import CtaBand from "../components/CtaBand";
 import PhotoFrame from "../components/PhotoFrame";
 import type { ImageKey } from "../assets/images";
 
@@ -20,14 +22,16 @@ export default function Rooms() {
   const roomTotal = room.price * stay * Math.max(0, Math.floor(Number(rooms)));
 
   return (
-    <Section title="Rooms" intro="Comfortable rooms for family and guests staying for the function. Price is per night.">
+    <>
+    <PageHero eyebrow="Stay" title={<>Rooms for <span className="text-gold">your guests</span></>} intro="Comfortable rooms for family and guests staying for the function. Price is per night." />
+    <Section>
       <div className="grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {PLACE.rooms.map((r, i) => (
             <li key={r.name}>
               <Reveal delay={i * 0.08} className="h-full">
                 <GlassCard className="flex h-full flex-col gap-3">
-                  <PhotoFrame name={r.photo as ImageKey} alt={`${r.name}, sleeps ${r.sleeps}`} />
+                  <div className="group relative overflow-hidden rounded-xl"><PhotoFrame name={r.photo as ImageKey} alt={`${r.name}, sleeps ${r.sleeps}`} className="transition-transform duration-700 group-hover:scale-105" /><span className="absolute right-3 top-3 rounded-full bg-gold px-3 py-1 text-sm font-bold text-night">{rupees(r.price)}</span></div>
                   <h3 className="font-display text-2xl">{r.name}</h3>
                   <p className="flex items-center gap-2 text-dim"><Users size={18} className="text-gold" aria-hidden />Sleeps {r.sleeps}</p>
                   <p className="mt-auto text-lg"><b className="font-display text-2xl text-gold tabular-nums">{rupees(r.price)}</b> a night</p>
@@ -73,5 +77,7 @@ export default function Rooms() {
         </form>
       </div>
     </Section>
+    <CtaBand title="Guests arriving?" accent="Reserve rooms early." />
+    </>
   );
 }

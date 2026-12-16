@@ -5,13 +5,17 @@ import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
 import Reveal from "../components/Reveal";
 import Link from "../components/Link";
+import PageHero from "../components/PageHero";
+import CtaBand from "../components/CtaBand";
 import PhotoFrame from "../components/PhotoFrame";
 import type { ImageKey } from "../assets/images";
 import { commonsUrl, DISH_CREDITS, DISH_IMAGES, type DishKey } from "../assets/dishImages";
 
 export default function Menu() {
   return (
-    <Section title="Food menu" intro="Pick a plate when you plan your function. Price is per guest. You can also book the hall without food.">
+    <>
+    <PageHero eyebrow="Food" title={<>Plates that <span className="text-gold">fill the table</span></>} intro="Pick a plate when you plan your function. Price is per guest. You can also book the hall without food." />
+    <Section>
       <ul className="grid gap-5 md:grid-cols-2">
         {PLACE.menu.map((m, i) => {
           const price = PLACE.plates.find((p) => p.name === m.plate)?.price ?? 0;
@@ -27,7 +31,7 @@ export default function Menu() {
                   </div>
                   <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                     {m.dishes.map((d) => (
-                      <li key={d.name} className="flex items-center gap-3 rounded-lg bg-white/5 p-2 pr-3">
+                      <li key={d.name} className="flex items-center gap-3 rounded-lg border border-white/5 bg-white/5 p-2 pr-3 transition-colors hover:border-gold/50 hover:bg-gold/10">
                         <img src={DISH_IMAGES[d.photo as DishKey]} alt="" width={48} height={48} loading="lazy" className="size-12 shrink-0 rounded-md object-cover" />
                         {d.name}
                       </li>
@@ -51,5 +55,7 @@ export default function Menu() {
         </ul>
       </details>
     </Section>
+    <CtaBand title="Hungry guests?" accent="Add food to your plan." />
+    </>
   );
 }
