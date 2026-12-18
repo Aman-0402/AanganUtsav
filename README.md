@@ -1,0 +1,13 @@
+# AanganUtsav
+
+A frontend-only sample website for hotels and marriage halls, shown to owners in Bokaro Steel City to sell them a website. English. No backend, no real business, no online payment or confirmed booking.
+
+- **Live:** https://aman-0402.github.io/AanganUtsav/
+- **Part of:** the freelance portfolio at https://aman-0402.github.io/freelancer/ (Work page)
+
+> This is a demo. Names, prices and phone numbers are made up.
+
+## What is inside
+
+Home, Halls, Rooms, Menu, Plan (venue fit and cost estimate, sent by WhatsApp) and Contact.
+
