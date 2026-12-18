@@ -18,7 +18,6 @@ function Pic({ src, alt }: { src: string; alt: string }) {
     <figure ref={box} className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-gold/30 shadow-[0_30px_80px_-30px_oklch(82%_0.13_85/0.35)] md:[&]:order-none">
       <m.img style={{ y }} src={src} alt={alt} loading="lazy" width={800} height={600} className="h-[120%] w-full max-w-none object-cover transition-transform duration-700 group-hover:scale-105" />
       <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
-      <figcaption className="absolute bottom-3 left-3 rounded-full bg-night/80 px-3 py-1 text-xs font-semibold text-dim">Placeholder. Your photo goes here</figcaption>
     </figure>
   );
 }

@@ -24,7 +24,6 @@ export default function Footer() {
               ? <a className="font-bold text-gold underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a>
               : <span className="font-bold text-mist">{DEVELOPER.name}</span>}
           </p>
-          <p className="text-xs">Demo website for showing owners what a hotel or marriage hall site can look like.</p>
         </div>
       </div>
     </footer>

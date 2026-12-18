@@ -43,7 +43,7 @@ export default function Menu() {
           );
         })}
       </ul>
-      <p className="mt-6 text-dim">Menu items are examples and can change. Final menu is agreed when you enquire.</p>
+      <p className="mt-6 text-dim">Menu items can change. The final menu is agreed when you enquire.</p>
       <Link to="/plan" className="btn btn-gold mt-5">Add food to your estimate</Link>
       <details className="mt-8 text-sm text-dim">
         <summary className="cursor-pointer font-semibold">Photo credits</summary>
