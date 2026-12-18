@@ -36,7 +36,7 @@ export default function Stats({ items }: { items: Stat[] }) {
       {items.map((s) => (
         <div key={s.label} className="bg-night/90 px-4 py-8 text-center md:py-10">
           <dt className="order-2 mt-1 text-sm font-semibold uppercase tracking-widest text-dim">{s.label}</dt>
-          <dd className="bg-gradient-to-b from-gold to-marigold bg-clip-text font-display text-5xl text-transparent md:text-6xl">
+          <dd className="font-display text-5xl text-gold md:text-6xl">
             <Count value={s.value} prefix={s.prefix} suffix={s.suffix} />
           </dd>
         </div>

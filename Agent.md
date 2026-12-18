@@ -56,3 +56,4 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 - More life and content: word-by-word headline, blurred page titles, falling petals on banners and CTA, shine on gold buttons, parallax venue pictures, drawn-in heading underlines, reverse second marquee, bouncing facility icons, pulsing timeline. New data in `src/site.ts` (amenities, packages, day, extras, roomPerks) and components Amenities, Packages, Timeline, Petals, Words. Home gains facilities, "A day at Aangan" timeline and three packages; Halls a compare table and facilities; Rooms in-room perks; Menu starters, counters, drinks and sweets; Contact facilities.
 
 - Removed the footer "Demo website" line, the "Placeholder. Your photo goes here" badges and the "examples" wording on the Menu page (2026-12-18). `noindex` kept.
+- Design polish: the counted numbers use a solid gold instead of gradient text.
