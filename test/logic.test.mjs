@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fittingVenues, functionEstimate, functionMessage, nextDay, nights, roomMessage } from "../src/logic.js";
+import { fittingVenues, functionEstimate, functionMessage, nextDay, nights, roomMessage, SPACES, arrange, setupFor } from "../src/logic.js";
 
 const venues = [{ name: "Lawn", max: 1000, rent: 60000 }, { name: "Hall", max: 400, rent: 35000 }];
 
@@ -23,6 +23,23 @@ test("messages carry the details", () => {
   const f = functionMessage("A", { name: " Ravi ", event: "Wedding", date: "2027-02-05", guests: 500, venue: "Lawn", plate: "Veg plate", total: 235000 });
   assert.match(f, /Name: Ravi\n.*Wedding\nDate: 05-02-2027\nGuests: 500/s);
   assert.match(f, /Rs 2,35,000/);
+  assert.match(functionMessage("A", { name: "R", event: "Wedding", date: "2027-02-05", guests: 5, venue: "Lawn", plate: "Veg plate", total: 1, look: "Rose, round tables" }), /Look: Rose, round tables/);
   const r = roomMessage("A", { name: "Ravi", room: "Deluxe room", rooms: 2, checkIn: "2027-02-05", checkOut: "2027-02-07", total: 7200 });
   assert.match(r, /2 x Deluxe room\nCheck in: 05-02-2027\nCheck out: 07-02-2027/);
+});
+
+test("every venue seats its full guest count in every setup, inside the walls, without overlaps", () => {
+  for (const [key, max] of [["lawn", 1000], ["banquet", 400], ["meeting", 60]]) {
+    const space = SPACES[key];
+    for (const setup of ["wedding", "reception", "meeting"]) {
+      const { cells, per, seated } = arrange(space, setup, max);
+      assert.equal(seated, max, `${key} ${setup}`);
+      assert.equal(cells.length, Math.ceil(max / per));
+      assert.equal(new Set(cells.map((c) => c.map((n) => n.toFixed(2)).join())).size, cells.length);
+      for (const [x, z] of cells) assert.ok(Math.abs(x) < space.width / 2 && z < space.depth / 2 && z > -space.depth / 2 + space.stage, `${key} ${setup} ${x} ${z}`);
+    }
+  }
+  assert.equal(arrange(SPACES.meeting, "wedding", 0).cells.length, 0);
+  assert.equal(setupFor("Wedding"), "wedding");
+  assert.equal(setupFor("Birthday party"), "reception");
 });

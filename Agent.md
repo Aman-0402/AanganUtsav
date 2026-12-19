@@ -11,7 +11,11 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 - Logic (venue fit, estimates, WhatsApp messages): `src/logic.js`, tested in `test/`.
 - Pages in `src/pages/` (Home, Halls, Rooms, Menu, Plan, Contact), hash routing in `src/router.js`
   (links look like `/#/halls`). Shared pieces in `src/components/`. 3D in `src/three/`, loaded lazily,
-  with an SVG fallback for reduced motion and no WebGL. Menu dishes, booking steps and FAQ are in
+  with an SVG fallback for reduced motion and no WebGL.
+- 3D planner: `src/three/venue.ts` builds a venue for any guest count, `planner.ts` is the camera, `components/VenueView.tsx`
+  is the UI, seating maths is `arrange()` in `logic.js` (tested). Intro: `three/gate.ts` and `components/Loader.tsx`
+  (`?intro` before the `#` replays it). Venue, room and plate pictures in `src/assets/rendered/` are drawn from the site's
+  own models by `src/stills.ts` (dev only); no stock or real venue photos. Menu dishes, booking steps and FAQ are in
   `src/site.ts`.
 - Commands: `npm run dev` (port 5184), `npm test`, `npm run check`, `npm run build`.
 - Live: https://aman-0402.github.io/AanganUtsav/
@@ -58,3 +62,10 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 
 - Removed the footer "Demo website" line, the "Placeholder. Your photo goes here" badges and the "examples" wording on the Menu page (2026-12-18). `noindex` kept.
 - Design polish: the counted numbers use a solid gold instead of gradient text.
+- 2026-12-20: upgrade. 3D function planner on Plan (guests, mandap / round tables / rows, four decoration colours, day and
+  night, five viewpoints and a walk from the gate; seats follow the guest count and the WhatsApp enquiry names the look).
+  Flat placeholder drawings replaced by renders of the venues, rooms and food. Gate-opening intro. Content Security Policy
+  added. "Website by" line names the developer. Checked: tests, type check, build, axe (0 violations), no sideways scroll
+  320 to 2560px, no console errors, planner and enquiry on a phone-size screen.
+- Still to do: real name, phone, address, halls, prices and photos from the client; speed budget, a real-phone check, a
+  screen reader check and uptime monitoring have not been done.

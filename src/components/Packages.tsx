@@ -15,7 +15,7 @@ export default function Packages() {
               {p.popular && <span className="absolute -top-3 left-6 rounded-full bg-gold px-4 py-1 text-xs font-bold uppercase tracking-widest text-night">Most chosen</span>}
               <h3 className="font-display text-4xl text-gold">{p.name}</h3>
               <p className="mt-1 text-dim">{p.for} · {p.venue}</p>
-              <p className="mt-5 font-display text-5xl tabular-nums">{rupees(p.from)}<span className="ml-2 font-sans text-sm text-dim">starting estimate</span></p>
+              <p className="mt-5 font-display text-5xl tabular-nums">{rupees(p.from)}<span className="block font-sans text-sm text-dim">starting estimate</span></p>
               <ul className="mt-6 grid gap-3">
                 {p.items.map((t) => <li key={t} className="flex items-start gap-3"><Check size={18} className="mt-1 shrink-0 text-gold" aria-hidden />{t}</li>)}
               </ul>

@@ -80,7 +80,7 @@ export default function HeroScene({ quality, active }: Props) {
   const full = quality === "full";
   return (
     <Canvas
-      shadows={full}
+      shadows={full ? "percentage" : false}
       dpr={full ? [1, 2] : [1, 1.5]}
       frameloop={active ? "always" : "never"}
       camera={{ position: [0, 3.2, full ? 15 : 23], fov: 40 }}

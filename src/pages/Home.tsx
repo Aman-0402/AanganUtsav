@@ -18,6 +18,7 @@ import Packages from "../components/Packages";
 import Timeline from "../components/Timeline";
 import Words from "../components/Words";
 import CtaBand from "../components/CtaBand";
+import { IMAGES } from "../assets/images";
 import { useReducedMotion, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 
@@ -45,6 +46,16 @@ export default function Home() {
     return () => io.disconnect();
   }, []);
 
+  const [intro, setIntro] = useState(false);
+  useEffect(() => {
+    const html = document.documentElement;
+    const read = () => setIntro(html.classList.contains("intro"));
+    read();
+    const watch = new MutationObserver(read);
+    watch.observe(html, { attributeFilter: ["class"] });
+    return () => watch.disconnect();
+  }, []);
+
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const textY = useTransform(scrollY, [0, 500], [0, reduce ? 0 : -70]);
@@ -62,7 +73,7 @@ export default function Home() {
             <HeroFallback />
           ) : (
             <Suspense fallback={<HeroFallback />}>
-              <HeroScene quality={quality} active={visible} />
+              <HeroScene quality={quality} active={visible && !intro} />
             </Suspense>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
@@ -75,7 +86,7 @@ export default function Home() {
           </h1>
           <p className="max-w-xl text-lg text-mist/90 md:text-xl">{PLACE.tagline}. See what your function will cost, then ask about the date on WhatsApp.</p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/plan" className="btn btn-gold text-lg">Check a date<ArrowRight size={18} aria-hidden /></Link>
+            <Link to="/plan" className="btn btn-gold text-lg">See your function in 3D<ArrowRight size={18} aria-hidden /></Link>
             <Link to="/halls" className="btn text-lg">See the halls</Link>
           </div>
           <p className="sr-only">A decorated marriage mandap on a lawn lit by oil lamps, with marigold petals falling.</p>
@@ -83,7 +94,7 @@ export default function Home() {
       </div>
 
       <Marquee items={PLACE.events} />
-      <div className="marquee-rev"><Marquee items={["Decoration", "Catering", "Music and DJ", "Rooms", "Parking", "Photo corners"]} /></div>
+      <div className="marquee-rev"><Marquee label="What we arrange" items={["Decoration", "Catering", "Music and DJ", "Rooms", "Parking", "Photo corners"]} /></div>
 
       <div className="py-12 md:py-16">
         <Stats items={[
@@ -93,6 +104,19 @@ export default function Home() {
           { value: cheapestRoom, prefix: "Rs ", label: "Room a night" },
         ]} />
       </div>
+
+      <section className="wrap">
+        <Reveal>
+          <div className="see-band">
+            <img src={IMAGES.banquet} alt="" width={800} height={600} loading="lazy" />
+            <div>
+              <h2 className="font-display text-4xl text-gold md:text-5xl">Walk through it before you book</h2>
+              <p className="mt-3 text-lg text-mist/90">Set the guest count, seating and decoration colour. The hall arranges itself and the price updates.</p>
+              <Link to="/plan" className="btn btn-gold mt-5 text-lg">Try the 3D planner<ArrowRight size={18} aria-hidden /></Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
 
       <Section title="Pick your venue" intro="Lawn under the stars or a cool banquet hall. Each one shows what it holds and what it costs.">
         <Showcase />

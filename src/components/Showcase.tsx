@@ -37,7 +37,7 @@ export default function Showcase() {
                 <li className="flex items-center gap-2 rounded-full border border-gold/40 px-4 py-2 text-gold"><Users size={16} aria-hidden />Up to {v.max} guests</li>
                 <li className="rounded-full border border-white/20 px-4 py-2">Rent from {rupees(v.rent)}</li>
               </ul>
-              <Link to="/plan" params={{ hall: v.name }} className="btn btn-gold mt-6">Price this venue<ArrowRight size={18} aria-hidden /></Link>
+              <Link to="/plan" params={{ hall: v.name }} className="btn btn-gold mt-6">See it in 3D<ArrowRight size={18} aria-hidden /></Link>
             </div>
           </article>
         </Reveal>

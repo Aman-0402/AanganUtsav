@@ -9,7 +9,7 @@ export default function Words({ text, className = "", start = 0 }: { text: strin
     <span className={className}>
       {text.split(" ").map((w, i, all) => (
         <span key={i}>
-        <span className="mr-[0.25em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+        <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
           <m.span className="inline-block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.7, delay: start + i * 0.09, ease: [0.2, 0.8, 0.2, 1] }}>
             {w}
           </m.span>

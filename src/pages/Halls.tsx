@@ -16,6 +16,7 @@ export default function Halls() {
     <>
     <PageHero eyebrow="Venues" title={<>Lawn and <span className="text-gold">halls</span></>} intro="Pick the space that fits your guest list. Rent is per day, food and decoration are extra." />
     <Section className="bg-gradient-to-b from-transparent via-peacock/20 to-transparent">
+      <h2 className="sr-only">Our venues</h2>
       <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {PLACE.venues.map((v, i) => (
           <li key={v.name}>
@@ -28,7 +29,7 @@ export default function Halls() {
                 </div>
                 <p className="flex items-center gap-2 text-lg"><Users size={20} className="text-gold" aria-hidden />Up to <b className="tabular-nums">{v.max}</b> guests</p>
                 <p className="mt-auto text-lg">Rent <b className="font-display text-2xl text-gold tabular-nums">{rupees(v.rent)}</b> a day</p>
-                <Link to="/plan" params={{ hall: v.name }} className="btn btn-solid">Price {v.name}</Link>
+                <Link to="/plan" params={{ hall: v.name }} className="btn btn-solid">See {v.name} in 3D</Link>
               </GlassCard>
             </Reveal>
           </li>
@@ -37,7 +38,7 @@ export default function Halls() {
     </Section>
     <Section title="What every venue includes" className="bg-gradient-to-b from-transparent via-peacock/20 to-transparent"><Amenities /></Section>
     <Section title="Compare at a glance">
-      <div className="overflow-x-auto rounded-2xl border border-white/15">
+      <div className="overflow-x-auto rounded-2xl border border-white/15" tabIndex={0} role="group" aria-label="Venue comparison table">
         <table className="w-full min-w-[34rem] text-left">
           <caption className="sr-only">Venues compared by capacity, rent and setting</caption>
           <thead className="bg-white/5 text-sm uppercase tracking-widest text-dim"><tr><th className="p-4">Venue</th><th className="p-4">Guests</th><th className="p-4">Rent a day</th><th className="p-4">Best for</th></tr></thead>

@@ -26,6 +26,7 @@ export default function Rooms() {
     <>
     <PageHero eyebrow="Stay" title={<>Rooms for <span className="text-gold">your guests</span></>} intro="Comfortable rooms for family and guests staying for the function. Price is per night." />
     <Section>
+      <h2 className="sr-only">Room types</h2>
       <div className="grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {PLACE.rooms.map((r, i) => (

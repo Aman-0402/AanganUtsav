@@ -16,6 +16,7 @@ export default function Menu() {
     <>
     <PageHero eyebrow="Food" title={<>Plates that <span className="text-gold">fill the table</span></>} intro="Pick a plate when you plan your function. Price is per guest. You can also book the hall without food." />
     <Section>
+      <h2 className="sr-only">Food plates</h2>
       <ul className="grid gap-5 md:grid-cols-2">
         {PLACE.menu.map((m, i) => {
           const price = PLACE.plates.find((p) => p.name === m.plate)?.price ?? 0;

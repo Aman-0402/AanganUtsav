@@ -9,5 +9,7 @@ A frontend-only sample website for hotels and marriage halls, shown to owners in
 
 ## What is inside
 
-Home, Halls, Rooms, Menu, Plan (venue fit and cost estimate, sent by WhatsApp) and Contact.
+Home, Halls, Rooms, Menu, Plan and Contact.
+
+**Try it:** open Plan, set the guest count, seating and decoration colour, and walk through the venue in 3D. The estimate updates and can be sent on WhatsApp.
 
