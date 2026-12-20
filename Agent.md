@@ -71,5 +71,7 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
   The part below the first screen is now drawn after it, the hero text and venue pictures move with CSS scroll
   animation (not script), phones no longer open a 3D context just to check, and prices share one formatter.
   Local build: 100 / 100 / 100 (blocking time 20 ms, no layout shift).
+- 2026-12-20: `PLACE.phone` in `src/site.ts` is now the owner's own number (their decision), so WhatsApp messages
+  and the Call buttons reach them while this is a demo. Put the client's number there for a real business.
 - Still to do: real name, phone, address, halls, prices and photos from the client; speed budget, a real-phone check, a
   screen reader check and uptime monitoring have not been done.

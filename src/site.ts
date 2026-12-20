@@ -3,7 +3,8 @@ export const PLACE = {
   name: "AanganUtsav",
   tagline: "Marriage lawn, banquet hall and rooms in Bokaro Steel City",
   // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
-  phone: "",
+  // The developer's own number while this is a demo. A real business puts its number here.
+  phone: "9852104967",
   address: "Chas, Bokaro, Jharkhand",
   mapQuery: "Chas, Bokaro",
   events: ["Wedding", "Reception", "Engagement", "Birthday party", "Meeting or conference"],
