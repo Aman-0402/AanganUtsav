@@ -4,6 +4,9 @@ export type Quality = "full" | "lite" | "off";
 
 function detect(): Quality {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "off";
+  // Phones and tablets get the light flat hero: 3D costs them seconds of blocked main thread.
+  // Checked first, so they do not even open a 3D context.
+  if (!window.matchMedia("(pointer: fine)").matches || window.innerWidth < 1024) return "off";
   try {
     const gl = (document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl")) as WebGLRenderingContext | null;
     if (!gl) return "off";
@@ -14,9 +17,7 @@ function detect(): Quality {
   } catch {
     return "off";
   }
-  // Phones and tablets get the light flat hero: 3D costs them seconds of blocked main thread.
-  const fine = window.matchMedia("(pointer: fine)").matches;
-  return fine && window.innerWidth >= 1024 ? "full" : "off";
+  return "full";
 }
 
 /** "off" until the browser is checked, so the SVG fallback shows first and the 3D loads after. */

@@ -67,5 +67,9 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
   Flat placeholder drawings replaced by renders of the venues, rooms and food. Gate-opening intro. Content Security Policy
   added. "Website by" line names the developer. Checked: tests, type check, build, axe (0 violations), no sideways scroll
   320 to 2560px, no console errors, planner and enquiry on a phone-size screen.
+- 2026-12-20: Speed on phones. Lighthouse mobile was 78 because Home was drawn and measured in one long step.
+  The part below the first screen is now drawn after it, the hero text and venue pictures move with CSS scroll
+  animation (not script), phones no longer open a 3D context just to check, and prices share one formatter.
+  Local build: 100 / 100 / 100 (blocking time 20 ms, no layout shift).
 - Still to do: real name, phone, address, halls, prices and photos from the client; speed budget, a real-phone check, a
   screen reader check and uptime monitoring have not been done.

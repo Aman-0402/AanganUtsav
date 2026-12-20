@@ -1,7 +1,9 @@
 export const whatsappUrl = (phone, text) =>
   `https://wa.me/${phone ? `91${phone}` : ""}?text=${encodeURIComponent(text)}`;
 
-export const rupees = (n) => `Rs ${n.toLocaleString("en-IN")}`;
+// One formatter for the whole site: making a new one for every price is slow on phones.
+const INR = new Intl.NumberFormat("en-IN");
+export const rupees = (n) => `Rs ${INR.format(n)}`;
 
 const dmy = (date) => date.split("-").reverse().join("-");
 

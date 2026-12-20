@@ -342,3 +342,14 @@ html.intro, html.intro body { overflow: hidden; }
 .see-band > div { align-self: center; padding: 1.5rem; }
 @media (min-width: 56rem) { .see-band { grid-template-columns: 1.1fr 1fr; } .see-band > div { padding: 3rem; } }
 .venue-stage:has(.venue-still) { height: auto; aspect-ratio: 4 / 3; }
+
+/* The hero text drifts up as the page scrolls, and venue pictures move a little inside their frames.
+   Done in CSS, so no script has to measure the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-copy { animation: hero-away linear both; animation-timeline: scroll(root); animation-range: 0 500px; }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes hero-away { to { translate: 0 -70px; opacity: 0.15; } }
+@keyframes drift { from { translate: 0 -16%; } to { translate: 0 0; } }

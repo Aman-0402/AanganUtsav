@@ -2,21 +2,14 @@ import { ArrowRight, Users } from "lucide-react";
 import { PLACE } from "../site";
 import { rupees } from "../logic.js";
 import { IMAGES, type ImageKey } from "../assets/images";
-import { useRef } from "react";
-import { useReducedMotion, useScroll, useTransform } from "motion/react";
-import * as m from "motion/react-m";
 import Link from "./Link";
 import Reveal from "./Reveal";
 
 /** Big alternating picture and text rows, one per venue. */
 function Pic({ src, alt }: { src: string; alt: string }) {
-  const box = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: box, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-9%", "9%"]);
   return (
-    <figure ref={box} className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-gold/30 shadow-[0_30px_80px_-30px_oklch(82%_0.13_85/0.35)] md:[&]:order-none">
-      <m.img style={{ y }} src={src} alt={alt} loading="lazy" width={800} height={600} className="h-[120%] w-full max-w-none object-cover transition-transform duration-700 group-hover:scale-105" />
+    <figure className="group relative aspect-[4/3] min-h-0 overflow-clip rounded-3xl border border-gold/30 shadow-[0_30px_80px_-30px_oklch(82%_0.13_85/0.35)] md:[&]:order-none">
+      <img src={src} alt={alt} loading="lazy" width={800} height={600} className="drift h-[120%] w-full max-w-none object-cover transition-transform duration-700 group-hover:scale-105" />
       <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
     </figure>
   );
