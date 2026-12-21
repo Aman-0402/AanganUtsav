@@ -32,7 +32,6 @@ export default function Plan() {
   const [theme, setTheme] = useState(0);
   const [night, setNight] = useState(true);
   const [savedRef, setSavedRef] = useState("");
-  const [saveError, setSaveError] = useState("");
   const count = Math.floor(Number(guests));
   const fits = fittingVenues(PLACE.venues, count) as Venue[];
   // Keep the visitor's hall while it fits, otherwise the smallest one that does.
@@ -50,17 +49,12 @@ export default function Plan() {
     <Section className="!py-6 md:!py-8">
       <form
         className="planner"
-        onSubmit={async (e) => {
+        onSubmit={(e) => {
           const v = values(e);
           if (!venue) return;
-          setSaveError("");
-          try {
-            const saved = await submitFunctionEnquiry({ name: v.name, event, date: v.date, guests: count, venue: venue.name, plate: plate.name, total, look });
-            setSavedRef(saved.id);
-          } catch (err) {
-            setSaveError(err instanceof Error ? err.message : "Could not save enquiry");
-          }
+          // WhatsApp opens first: phones block a new tab once the tap is old. Saving works only where the API server runs.
           send(functionMessage(PLACE.name, { name: v.name, event, date: v.date, guests: count, venue: venue.name, plate: plate.name, total, look }));
+          submitFunctionEnquiry({ name: v.name, event, date: v.date, guests: count, venue: venue.name, plate: plate.name, total, look }).then((saved) => setSavedRef(saved.id)).catch(() => {});
         }}
       >
         <div className="planner-view">
@@ -133,7 +127,6 @@ export default function Plan() {
             </div>
             <button className="btn btn-solid" type="submit" disabled={!venue}><MessageCircle size={18} aria-hidden />Ask about this date on WhatsApp</button>
             {savedRef && <p className="rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-sm font-semibold text-gold" role="status">Enquiry saved! Reference: <span className="tabular-nums">{savedRef}</span></p>}
-            {saveError && <p className="text-sm text-marigold" role="alert">{saveError}</p>}
             <p className="text-sm text-dim">No payment is taken here. We confirm the date and price with you on WhatsApp.</p>
           </div>
         </aside>

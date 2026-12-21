@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { MapPin, MessageCircle, Phone, RefreshCw, Send } from "lucide-react";
 import { PLACE } from "../site";
 import { rupees } from "../logic.js";
-import { directions, hello, values } from "../components/whatsapp";
+import { directions, hello, send, values } from "../components/whatsapp";
 import { fetchEnquiries, submitContactMessage, type SavedEnquiries } from "../api";
 import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
@@ -14,7 +14,6 @@ import Faq from "../components/Faq";
 
 export default function Contact() {
   const [sentRef, setSentRef] = useState("");
-  const [sendError, setSendError] = useState("");
   const [saved, setSaved] = useState<SavedEnquiries | null>(null);
 
   const loadSaved = () => {
@@ -44,18 +43,13 @@ export default function Contact() {
       <Section title="Send a message">
         <form
           className="glass grid gap-4 rounded-2xl p-5 sm:grid-cols-2 sm:p-6"
-          onSubmit={async (e) => {
+          onSubmit={(e) => {
             const form = e.currentTarget;
             const v = values(e);
-            setSendError("");
-            try {
-              const saved = await submitContactMessage({ name: v.name, phone: v.phone, message: v.message });
-              setSentRef(saved.id);
-              form.reset();
-              loadSaved();
-            } catch (err) {
-              setSendError(err instanceof Error ? err.message : "Could not send message");
-            }
+            // WhatsApp opens first: phones block a new tab once the tap is old. Saving works only where the API server runs.
+            send(`Hello ${PLACE.name}, I am ${v.name}. ${v.message}${v.phone ? ` My number: ${v.phone}` : ""}`);
+            submitContactMessage({ name: v.name, phone: v.phone, message: v.message }).then((saved) => { setSentRef(saved.id); loadSaved(); }).catch(() => {});
+            form.reset();
           }}
         >
           <label className="label">Your name
@@ -68,9 +62,8 @@ export default function Contact() {
             <textarea className="field min-h-24 py-2" name="message" required maxLength={500} placeholder="Ask about dates, visit timings, or catering..." />
           </label>
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
-            <button className="btn btn-gold" type="submit"><Send size={18} aria-hidden />Send message</button>
+            <button className="btn btn-gold" type="submit"><Send size={18} aria-hidden />Send on WhatsApp</button>
             {sentRef && <p className="rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-sm font-semibold text-gold" role="status">Message received! Reference: <span className="tabular-nums">{sentRef}</span></p>}
-            {sendError && <p className="text-sm text-marigold" role="alert">{sendError}</p>}
           </div>
         </form>
       </Section>

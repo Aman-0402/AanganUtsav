@@ -20,7 +20,6 @@ export default function Rooms() {
   const [checkOut, setCheckOut] = useState(nextDay(today));
   const [preview, setPreview] = useState<{ src: string; alt: string; caption: string } | null>(null);
   const [savedRef, setSavedRef] = useState("");
-  const [saveError, setSaveError] = useState("");
 
   const room = PLACE.rooms.find((r) => r.name === roomName) ?? PLACE.rooms[0];
   const stay = nights(checkIn, checkOut);
@@ -116,17 +115,12 @@ export default function Rooms() {
 
         <form
           className="glass grid grid-cols-2 gap-4 rounded-2xl border-gold/40 p-5 shadow-[0_28px_80px_-34px_oklch(82%_0.13_85/0.38)] sm:p-6 lg:sticky lg:top-28"
-          onSubmit={async (e) => {
+          onSubmit={(e) => {
             const v = values(e);
             if (!stay) return;
-            setSaveError("");
-            try {
-              const saved = await submitRoomEnquiry({ name: v.name, room: room.name, rooms: Number(rooms), checkIn, checkOut, total: roomTotal });
-              setSavedRef(saved.id);
-            } catch (err) {
-              setSaveError(err instanceof Error ? err.message : "Could not save room enquiry");
-            }
+            // WhatsApp opens first: phones block a new tab once the tap is old. Saving works only where the API server runs.
             send(roomMessage(PLACE.name, { name: v.name, room: room.name, rooms: Number(rooms), checkIn, checkOut, total: roomTotal }));
+            submitRoomEnquiry({ name: v.name, room: room.name, rooms: Number(rooms), checkIn, checkOut, total: roomTotal }).then((saved) => setSavedRef(saved.id)).catch(() => {});
           }}
         >
           <div className="col-span-2 flex items-center gap-3 rounded-xl border border-white/10 bg-night/50 p-2.5">
@@ -211,7 +205,6 @@ export default function Rooms() {
           </label>
           <button className="btn btn-gold col-span-2 shadow-lg" type="submit" disabled={!stay}><MessageCircle size={18} aria-hidden />Ask for this room on WhatsApp</button>
           {savedRef && <p className="col-span-2 rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-sm font-semibold text-gold" role="status">Room enquiry saved! Reference: <span className="tabular-nums">{savedRef}</span></p>}
-          {saveError && <p className="col-span-2 text-sm text-marigold" role="alert">{saveError}</p>}
         </form>
       </div>
     </Section>
