@@ -32,6 +32,7 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 
 ## Log
 
+- 2026-12-21: The venue table fits on phones: three columns, with "best for" under each venue name (`src/pages/Halls.tsx`).
 - 2026-12-18: added README.md (what the site is, live link, pages).
 - First version of the hotel and marriage hall demo. Developer name and phone are still
   placeholders.

@@ -39,16 +39,16 @@ export default function Halls() {
     <Section title="What every venue includes" className="bg-gradient-to-b from-transparent via-peacock/20 to-transparent"><Amenities /></Section>
     <Section title="Compare at a glance">
       <div className="overflow-x-auto rounded-2xl border border-white/15" tabIndex={0} role="group" aria-label="Venue comparison table">
-        <table className="w-full min-w-[34rem] text-left">
+        <table className="w-full text-left sm:min-w-[34rem]">
           <caption className="sr-only">Venues compared by capacity, rent and setting</caption>
-          <thead className="bg-white/5 text-sm uppercase tracking-widest text-dim"><tr><th className="p-4">Venue</th><th className="p-4">Guests</th><th className="p-4">Rent a day</th><th className="p-4">Best for</th></tr></thead>
+          <thead className="bg-white/5 text-sm uppercase tracking-widest text-dim max-sm:tracking-normal"><tr><th className="p-3 sm:p-4">Venue</th><th className="p-3 sm:p-4">Guests</th><th className="p-3 sm:p-4">Rent a day</th><th className="p-4 max-sm:hidden">Best for</th></tr></thead>
           <tbody>
             {PLACE.venues.map((v) => (
               <tr key={v.name} className="border-t border-white/10 transition-colors hover:bg-gold/10">
-                <th scope="row" className="p-4 font-display text-xl text-gold">{v.name}</th>
-                <td className="p-4 tabular-nums">Up to {v.max}</td>
-                <td className="p-4 tabular-nums">{rupees(v.rent)}</td>
-                <td className="p-4 text-dim">{v.kind}</td>
+                <th scope="row" className="p-3 font-display text-lg text-gold sm:p-4 sm:text-xl">{v.name}<span className="mt-1 block font-sans text-sm font-normal text-dim sm:hidden">{v.kind}</span></th>
+                <td className="p-3 tabular-nums sm:p-4">Up to {v.max}</td>
+                <td className="p-3 whitespace-nowrap tabular-nums sm:p-4">{rupees(v.rent)}</td>
+                <td className="p-4 text-dim max-sm:hidden">{v.kind}</td>
               </tr>
             ))}
           </tbody>
