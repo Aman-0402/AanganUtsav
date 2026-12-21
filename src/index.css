@@ -48,6 +48,8 @@ body {
 
 @utility field {
   @apply min-h-11 w-full min-w-0 rounded-lg border border-white/20 bg-night/70 px-3 text-base font-normal text-mist;
+  /* Safari draws dropdowns its own way: without this it puts our pale text on a white box. */
+  color-scheme: dark;
 }
 
 .field option {

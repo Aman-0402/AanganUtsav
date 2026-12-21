@@ -77,3 +77,7 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
   and the Call buttons reach them while this is a demo. Put the client's number there for a real business.
 - Still to do: real name, phone, address, halls, prices and photos from the client; speed budget, a real-phone check, a
   screen reader check and uptime monitoring have not been done.
+
+## Progress
+
+- 2026-12-22: dropdowns were unreadable in Safari (pale text on a white box); they now use the dark style.
