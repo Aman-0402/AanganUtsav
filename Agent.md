@@ -80,4 +80,5 @@ Bokaro Steel City to sell them a website. React, Vite, Tailwind. English. No bac
 
 ## Progress
 
+- 2026-12-22: the gate video is compressed from 6 MB to about 1.5 MB, without its unused sound track, for phones on mobile data.
 - 2026-12-22: dropdowns were unreadable in Safari (pale text on a white box); they now use the dark style.
