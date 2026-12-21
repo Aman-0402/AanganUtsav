@@ -1,11 +1,11 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
-import Loader from "./components/Loader";
+import HeroFrames from "./components/HeroFrames";
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
   <>
     <App />
-    <Loader />
+    <HeroFrames />
   </>,
 );

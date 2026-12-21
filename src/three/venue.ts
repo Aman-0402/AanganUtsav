@@ -193,38 +193,59 @@ export function buildVenue({ space, setup, guests, theme, night }: Options) {
   many(root, petal, bloom, strings, false);
   many(root, petal, bloom2, strings2, false);
 
-  // Seats.
+  // Seats: pre-build up to venue capacity so guest count changes update InstancedMesh.count without reloading the scene.
+  const maxGuests = space === "lawn" ? 1000 : space === "banquet" ? 400 : 60;
+  const fullLayout = arrange(size, setup, maxGuests);
   const layout = arrange(size, setup, guests);
   const chairs: number[][] = [];
   const bows: number[][] = [];
-  if (layout.per === 8) {
+  let chairsMesh: InstancedMesh;
+  let bowsMesh: InstancedMesh | null = null;
+  let topsMesh: InstancedMesh | null = null;
+  let skirtsMesh: InstancedMesh | null = null;
+  let vasesMesh: InstancedMesh | null = null;
+  let posyMesh: InstancedMesh | null = null;
+
+  if (fullLayout.per === 8) {
     const tops: number[][] = [];
     const skirts: number[][] = [];
     const vases: number[][] = [];
     const posy: number[][] = [];
-    let left = layout.seated;
-    layout.cells.forEach(([x, z], t) => {
+    fullLayout.cells.forEach(([x, z], t) => {
       tops.push([x, 0.76, z]);
       skirts.push([x, 0.39, z]);
       vases.push([x, 0.93, z]);
       for (let k = 0; k < 7; k++) posy.push([x + rand(t + k) * 0.18, 1.1 + Math.abs(rand(t + k + 9)) * 0.14, z + rand(t + k + 3) * 0.18, k, 0.8]);
-      for (let k = 0; k < 8 && left > 0; k++, left--) {
+      for (let k = 0; k < 8; k++) {
         const a = (k / 8) * Math.PI * 2;
         chairs.push([x + Math.sin(a) * 1.02, 0, z + Math.cos(a) * 1.02, a]);
       }
     });
-    many(root, new CylinderGeometry(0.7, 0.7, 0.06, 24), cover, tops);
-    many(root, new CylinderGeometry(0.66, 0.74, 0.72, 24, 1, true), main, skirts);
-    many(root, new CylinderGeometry(0.06, 0.1, 0.28, 10), gold, vases);
-    many(root, petal, bloom2, posy, false);
+    topsMesh = many(root, new CylinderGeometry(0.7, 0.7, 0.06, 24), cover, tops);
+    skirtsMesh = many(root, new CylinderGeometry(0.66, 0.74, 0.72, 24, 1, true), main, skirts);
+    vasesMesh = many(root, new CylinderGeometry(0.06, 0.1, 0.28, 10), gold, vases);
+    posyMesh = many(root, petal, bloom2, posy, false);
+    chairsMesh = many(root, chair(), cover, chairs);
   } else {
-    for (const [x, z] of layout.cells) {
+    for (const [x, z] of fullLayout.cells) {
       chairs.push([x, 0, z]);
       bows.push([x, 0.82, z + 0.25]);
     }
+    chairsMesh = many(root, chair(), cover, chairs);
+    bowsMesh = many(root, part(0.46, 0.09, 0.03, 0, 0, 0), main, bows, false);
   }
-  many(root, chair(), cover, chairs);
-  many(root, part(0.46, 0.09, 0.03, 0, 0, 0), main, bows, false);
+
+  const applyGuests = (n: number) => {
+    const next = arrange(size, setup, n);
+    chairsMesh.count = next.seated;
+    if (bowsMesh) bowsMesh.count = next.seated;
+    if (topsMesh) topsMesh.count = next.cells.length;
+    if (skirtsMesh) skirtsMesh.count = next.cells.length;
+    if (vasesMesh) vasesMesh.count = next.cells.length;
+    if (posyMesh) posyMesh.count = next.cells.length * 7;
+    return next;
+  };
+  applyGuests(guests);
 
   // Aisle carpet with flower posts.
   const run = depth - stage - 0.6;
@@ -292,6 +313,9 @@ export function buildVenue({ space, setup, guests, theme, night }: Options) {
     size,
     indoor,
     light: { sun: night ? (indoor ? 0.9 : 0.55) : indoor ? 1.5 : 2.3, ambient: night ? (indoor ? 0.55 : 0.42) : 0.6, environment: night ? 0.22 : 0.45, colour: sky },
+    setGuests(n: number) {
+      return applyGuests(n);
+    },
     update(t: number) {
       for (const f of flames) {
         const s = 1 + Math.sin(t * 11 + f.seed) * 0.12 + Math.sin(t * 23 + f.seed * 2) * 0.06;

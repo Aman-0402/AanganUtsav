@@ -1,24 +1,58 @@
 import type { ReactNode } from "react";
-import Mandala from "./Mandala";
-import Petals from "./Petals";
 import * as m from "motion/react-m";
+import { useReducedMotion } from "motion/react";
+import Petals from "./Petals";
 
 type Props = { eyebrow: string; title: ReactNode; intro?: string; children?: ReactNode; compact?: boolean };
 
-/** Banner at the top of inner pages: gradient, turning mandalas, garland edge. */
+/** Spacious, full-height-feeling opening hero for inner pages with seamless transition into content. */
 export default function PageHero({ eyebrow, title, intro, children, compact }: Props) {
+  const reduce = useReducedMotion();
+
   return (
-    <header className={`relative isolate overflow-hidden border-b border-gold/30 bg-gradient-to-br from-peacock via-night-2 to-night ${compact ? "pb-7 pt-6" : "pb-14 pt-16 md:pb-20 md:pt-24"}`}>
+    <header
+      className={`relative isolate flex items-center overflow-hidden bg-gradient-to-br from-peacock via-night-2 to-night ${
+        compact ? "py-6" : "pb-8 pt-7 md:pb-10 md:pt-9"
+      }`}
+    >
       <Petals />
-      <Mandala spin className="absolute -right-20 -top-28 -z-10 size-[26rem] text-gold/20 md:size-[36rem]" />
-      <Mandala spin className="absolute -bottom-40 left-1/4 -z-10 size-[20rem] text-marigold/10" />
-      <div className="wrap">
-        <p className="w-fit rounded-full border border-gold/50 bg-night/50 px-4 py-1 text-sm font-semibold uppercase tracking-widest text-gold">{eyebrow}</p>
-        <m.h1 initial={{ opacity: 0, y: 30, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, ease: "easeOut" }} className={`max-w-4xl font-display leading-[1.1] text-balance ${compact ? "mt-3 text-4xl md:text-5xl" : "mt-5 text-5xl md:text-7xl"}`}>{title}</m.h1>
-        {intro && <p className={`max-w-2xl text-lg text-mist/85 ${compact ? "mt-2" : "mt-4 md:text-xl"}`}>{intro}</p>}
+
+      {/* Subtle architectural arch linework behind content */}
+      <svg
+        viewBox="0 0 320 360"
+        fill="none"
+        className="pointer-events-none absolute -right-8 top-1/2 -z-10 h-[22rem] w-[19rem] -translate-y-1/2 text-gold/15 md:right-8 md:h-[30rem] md:w-[25rem]"
+        aria-hidden
+      >
+        <path d="M 40 350 L 40 140 Q 40 50, 160 20 Q 280 50, 280 140 L 280 350" stroke="currentColor" strokeWidth="1" />
+        <path d="M 72 350 L 72 155 Q 72 78, 160 48 Q 248 78, 248 155 L 248 350" stroke="currentColor" strokeWidth="0.7" opacity="0.65" />
+        <circle cx="160" cy="20" r="2.5" fill="currentColor" opacity="0.6" />
+      </svg>
+
+      <div className="wrap w-full">
+        <p className="w-fit rounded-full border border-gold/45 bg-night/50 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          {eyebrow}
+        </p>
+        <m.h1
+          initial={reduce ? false : { opacity: 0, y: 20, filter: "blur(8px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className={`max-w-3xl font-display leading-[1.1] text-balance ${
+            compact ? "mt-3 text-[clamp(2rem,3.4vw,3rem)]" : "mt-5 text-[clamp(2.4rem,4.2vw,3.85rem)]"
+          }`}
+        >
+          {title}
+        </m.h1>
+        {intro && (
+          <p className={`max-w-2xl text-[clamp(0.95rem,1.1vw,1.125rem)] leading-relaxed text-mist/85 ${compact ? "mt-2.5" : "mt-4"}`}>
+            {intro}
+          </p>
+        )}
         {children && <div className="mt-6 flex flex-wrap gap-3">{children}</div>}
       </div>
-      <div className="toran absolute inset-x-0 bottom-0 opacity-80" aria-hidden />
+
+      {/* Smooth atmospheric fade into the page background below */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-night to-transparent" aria-hidden />
     </header>
   );
 }

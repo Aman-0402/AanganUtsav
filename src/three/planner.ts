@@ -99,6 +99,17 @@ export function startPlanner(host: HTMLElement): Planner {
 
   return {
     update(next) {
+      if (
+        venue &&
+        options &&
+        options.space === next.space &&
+        options.setup === next.setup &&
+        options.theme === next.theme &&
+        options.night === next.night
+      ) {
+        options = next;
+        return venue.setGuests(next.guests);
+      }
       const moved = !options || options.space !== next.space;
       options = next;
       venue?.dispose();

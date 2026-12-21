@@ -1,9 +1,10 @@
-import { lazy, startTransition, Suspense, useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { ArrowRight, BedDouble, Landmark, Utensils } from "lucide-react";
+import * as m from "motion/react-m";
+import { useReducedMotion } from "motion/react";
 import { PLACE } from "../site";
 import { rupees } from "../logic.js";
-import { useQuality } from "../three/useQuality";
-import HeroFallback from "../three/HeroFallback";
+import HeroPhoto from "../components/HeroPhoto";
 import Link from "../components/Link";
 import Section from "../components/Section";
 import GlassCard from "../components/GlassCard";
@@ -18,25 +19,15 @@ import Packages from "../components/Packages";
 import Timeline from "../components/Timeline";
 import Words from "../components/Words";
 import CtaBand from "../components/CtaBand";
-import { IMAGES } from "../assets/images";
-
-const HeroScene = lazy(() => import("../three/HeroScene"));
+import walkthroughImg from "../assets/photos/walkthrough.jpg";
+import lawnImg from "../assets/photos/lawn.jpg";
+import plateVegImg from "../assets/photos/plate-veg.jpg";
+import roomDeluxeImg from "../assets/photos/room-deluxe.jpg";
 
 export default function Home() {
-  const quality = useQuality();
+  const reduce = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
-  // Start the 3D only after the page is idle, so text and buttons are usable first.
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const start = () => setReady(true);
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(start, { timeout: 2500 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = globalThis.setTimeout(start, 1200);
-    return () => globalThis.clearTimeout(id);
-  }, []);
   useEffect(() => {
     if (!box.current) return;
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
@@ -68,29 +59,47 @@ export default function Home() {
 
   return (
     <>
-      <div ref={box} className="relative isolate min-h-[88svh] overflow-hidden">
+      <div ref={box} className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-x-clip">
         <div className="absolute inset-0 -z-10">
-          {quality === "off" || !ready ? (
-            <HeroFallback />
-          ) : (
-            <Suspense fallback={<HeroFallback />}>
-              <HeroScene quality={quality} active={visible && !intro} />
-            </Suspense>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-night/80 via-night/20 to-transparent max-md:hidden" />
+          <HeroPhoto active={visible && !intro} />
         </div>
-        <div className="hero-copy wrap flex min-h-[88svh] flex-col justify-end gap-6 pb-14 pt-20 md:justify-center md:pb-20">
-          <p className="w-fit rounded-full border border-gold/50 bg-night/60 px-4 py-1 text-sm font-semibold text-gold">{PLACE.address}</p>
-          <h1 className="max-w-3xl font-display text-5xl leading-[1.12] text-balance md:text-7xl xl:text-8xl">
-            <Words text="Utsav aapka," start={0.1} /> <Words text="aangan hamara" className="text-gold" start={0.4} />
-          </h1>
-          <p className="max-w-xl text-lg text-mist/90 md:text-xl">{PLACE.tagline}. See what your function will cost, then ask about the date on WhatsApp.</p>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/plan" className="btn btn-gold text-lg">See your function in 3D<ArrowRight size={18} aria-hidden /></Link>
-            <Link to="/halls" className="btn text-lg">See the halls</Link>
-          </div>
-          <p className="sr-only">A decorated marriage mandap on a lawn lit by oil lamps, with marigold petals falling.</p>
+        <div className="hero-copy wrap flex w-full flex-col justify-end gap-5 py-14 md:justify-center md:gap-6 md:py-20">
+          <m.p
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={intro ? { opacity: 0, y: 12 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-gold/95"
+          >
+            <span className="h-px w-8 bg-gold/60" aria-hidden />
+            {PLACE.address}
+          </m.p>
+          <m.h1
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            animate={intro ? { opacity: 0, y: 18 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-xl font-display text-[clamp(2.1rem,3.6vw,3.4rem)] uppercase leading-[1.1] tracking-[0.04em] [text-shadow:0_6px_28px_rgba(4,18,26,0.92),0_2px_6px_rgba(4,18,26,0.95)] md:max-w-[46%] xl:max-w-[48%]"
+          >
+            <span className="block"><Words text="Utsav aapka," start={0.7} /></span>
+            <span className="block text-gold"><Words text="aangan hamara" start={1.0} /></span>
+          </m.h1>
+          <m.p
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={intro ? { opacity: 0, y: 14 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-md text-[clamp(0.95rem,1.05vw,1.08rem)] leading-relaxed text-mist/95 [text-shadow:0_2px_14px_rgba(4,18,26,0.95),0_1px_3px_rgba(4,18,26,0.95)] md:max-w-[40%]"
+          >
+            Marriage lawn, banquet hall and rooms in <span className="font-semibold text-gold">Bokaro Steel City</span>. See what your function will cost, then ask about the date on <span className="font-semibold text-gold">WhatsApp</span>.
+          </m.p>
+          <m.div
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={intro ? { opacity: 0, y: 14 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap gap-3"
+          >
+            <Link to="/plan" className="btn btn-gold text-sm uppercase tracking-[0.08em] shadow-[0_12px_36px_-10px_oklch(82%_0.13_85/0.6)]">See your function in 3D<ArrowRight size={17} aria-hidden /></Link>
+            <Link to="/halls" className="btn bg-night/65 text-sm uppercase tracking-[0.08em] backdrop-blur-sm">See the halls</Link>
+          </m.div>
+          <p className="sr-only">A glowing night-time marriage mandap with chandeliers, white roses, and falling marigold petals.</p>
         </div>
       </div>
 
@@ -110,15 +119,28 @@ export default function Home() {
           ]} />
         </div>
 
-        <section className="wrap">
+        <section className="wrap py-6 md:py-10">
           <Reveal>
-            <div className="see-band">
-              <img src={IMAGES.banquet} alt="" width={800} height={600} loading="lazy" />
+            <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[1fr_1.1fr] md:gap-12">
               <div>
-                <h2 className="font-display text-4xl text-gold md:text-5xl">Walk through it before you book</h2>
-                <p className="mt-3 text-lg text-mist/90">Set the guest count, seating and decoration colour. The hall arranges itself and the price updates.</p>
-                <Link to="/plan" className="btn btn-gold mt-5 text-lg">Try the 3D planner<ArrowRight size={18} aria-hidden /></Link>
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold">3D Venue Planner</p>
+                <h2 className="mt-2 font-display text-3xl leading-tight text-mist md:text-4xl">
+                  Walk through it <span className="text-gold">before you book</span>
+                </h2>
+                <p className="mt-3 text-base text-dim md:text-lg">Set the guest count, seating and decoration colour. The hall arranges itself and the price updates.</p>
+                <Link to="/plan" className="btn btn-gold mt-5 text-base">Try the 3D planner<ArrowRight size={18} aria-hidden /></Link>
               </div>
+              <figure className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-gold/30 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)]">
+                <img
+                  src={walkthroughImg}
+                  alt=""
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/45 via-transparent to-transparent" />
+              </figure>
             </div>
           </Reveal>
         </section>
@@ -128,25 +150,69 @@ export default function Home() {
         </Section>
 
         <Section className="relative overflow-hidden bg-gradient-to-b from-transparent via-peacock/25 to-transparent" title="Everything for your function" intro="One place for the lawn, the hall, the food and rooms for guests.">
-          <div className="grid gap-4 md:grid-cols-3">
-            <Reveal className="h-full"><GlassCard className="h-full">
-              <Landmark className="text-gold" size={32} aria-hidden />
-              <h3 className="mt-3 font-display text-3xl">Lawn and halls</h3>
-              <p className="mt-2 text-dim">{PLACE.venues.length} spaces, from {Math.min(...PLACE.venues.map((v) => v.max))} to {biggest} guests. Rent from {rupees(Math.min(...PLACE.venues.map((v) => v.rent)))}.</p>
-              <Link to="/halls" className="mt-4 inline-flex items-center gap-1 font-bold text-gold">See halls<ArrowRight size={16} aria-hidden /></Link>
-            </GlassCard></Reveal>
-            <Reveal delay={0.08} className="h-full"><GlassCard className="h-full">
-              <Utensils className="text-gold" size={32} aria-hidden />
-              <h3 className="mt-3 font-display text-3xl">Food plates</h3>
-              <p className="mt-2 text-dim">{plates.map((p) => `${p.name} ${rupees(p.price)}`).join(", ")} per guest.</p>
-              <Link to="/menu" className="mt-4 inline-flex items-center gap-1 font-bold text-gold">See the menu<ArrowRight size={16} aria-hidden /></Link>
-            </GlassCard></Reveal>
-            <Reveal delay={0.16} className="h-full"><GlassCard className="h-full">
-              <BedDouble className="text-gold" size={32} aria-hidden />
-              <h3 className="mt-3 font-display text-3xl">Rooms for guests</h3>
-              <p className="mt-2 text-dim">{PLACE.rooms.length} room types from {rupees(cheapestRoom)} a night.</p>
-              <Link to="/rooms" className="mt-4 inline-flex items-center gap-1 font-bold text-gold">See rooms<ArrowRight size={16} aria-hidden /></Link>
-            </GlassCard></Reveal>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                num: "01",
+                to: "/halls",
+                cta: "See halls",
+                title: "Lawn and halls",
+                desc: `${PLACE.venues.length} spaces, from ${Math.min(...PLACE.venues.map((v) => v.max))} to ${biggest} guests. Rent from ${rupees(Math.min(...PLACE.venues.map((v) => v.rent)))}.`,
+                img: lawnImg,
+                Icon: Landmark,
+              },
+              {
+                num: "02",
+                to: "/menu",
+                cta: "See the menu",
+                title: "Food plates",
+                desc: `${plates.map((p) => `${p.name} ${rupees(p.price)}`).join(", ")} per guest.`,
+                img: plateVegImg,
+                Icon: Utensils,
+              },
+              {
+                num: "03",
+                to: "/rooms",
+                cta: "See rooms",
+                title: "Rooms for guests",
+                desc: `${PLACE.rooms.length} room types from ${rupees(cheapestRoom)} a night.`,
+                img: roomDeluxeImg,
+                Icon: BedDouble,
+              },
+            ].map((item, idx) => (
+              <Reveal key={item.title} delay={idx * 0.08} className="h-full">
+                <Link
+                  to={item.to}
+                  className="group relative flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl border border-gold/25 p-6 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] transition-all duration-500 hover:-translate-y-1.5 hover:border-gold/70 hover:shadow-[0_28px_70px_-24px_oklch(82%_0.13_85/0.35)]"
+                >
+                  <img
+                    src={item.img}
+                    alt=""
+                    width={1600}
+                    height={900}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-night via-night/80 to-night/20 transition-opacity duration-500 group-hover:opacity-95" />
+                  <div className="relative z-10 flex items-center justify-between">
+                    <span className="grid h-11 w-11 place-items-center rounded-full border border-gold/40 bg-night/75 text-gold backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
+                      <item.Icon size={20} aria-hidden />
+                    </span>
+                    <span className="font-display text-4xl text-gold/35 transition-colors duration-300 group-hover:text-gold/70" aria-hidden>
+                      {item.num}
+                    </span>
+                  </div>
+                  <div className="relative z-10 mt-auto pt-16">
+                    <h3 className="font-display text-3xl text-mist">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-mist/85">{item.desc}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-gold">
+                      {item.cta}
+                      <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
           </div>
         </Section>
 

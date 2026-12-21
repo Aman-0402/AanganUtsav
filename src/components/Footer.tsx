@@ -1,22 +1,83 @@
+import { ArrowRight, ArrowUp, MapPin, MessageCircle, Phone } from "lucide-react";
 import { DEVELOPER, PLACE } from "../site";
 import { whatsappUrl } from "../logic.js";
+import { directions, hello } from "./whatsapp";
 import Link from "./Link";
 import { NAV } from "./Header";
 
 export default function Footer() {
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
   return (
-    <footer className="border-t border-white/10 bg-night-2/60 pb-28 pt-10 text-sm text-dim md:pb-10">
-      <div className="wrap grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="relative isolate overflow-hidden border-t border-gold/25 bg-gradient-to-b from-night-2/85 via-night to-night pb-24 pt-10 text-[15px] text-dim md:pb-8">
+      {/* Subtle architectural arch linework */}
+      <svg
+        viewBox="0 0 260 280"
+        fill="none"
+        className="pointer-events-none absolute -bottom-10 right-6 -z-10 h-64 w-56 text-gold/[0.06]"
+        aria-hidden
+      >
+        <path d="M 30 270 L 30 110 Q 30 40, 130 18 Q 230 40, 230 110 L 230 270" stroke="currentColor" strokeWidth="1" />
+        <path d="M 55 270 L 55 122 Q 55 62, 130 40 Q 205 62, 205 122 L 205 270" stroke="currentColor" strokeWidth="0.7" />
+      </svg>
+
+      <div className="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_1fr_1.1fr]">
+        {/* Column 1: Brand */}
         <div>
-          <p className="font-display text-3xl text-gold">{PLACE.name}</p>
-          <p className="mt-2 max-w-sm">{PLACE.tagline}.</p>
-          <p className="mt-2">{PLACE.address}</p>
+          <p className="font-display text-3xl text-mist">
+            Aangan<span className="text-gold">Utsav</span>
+          </p>
+          <p className="mt-2.5 max-w-xs leading-relaxed text-mist/80">{PLACE.tagline}.</p>
+          <p className="mt-3 flex items-center gap-2 text-dim">
+            <MapPin size={15} className="shrink-0 text-gold" aria-hidden />
+            {PLACE.address}
+          </p>
         </div>
-        <nav aria-label="Footer" className="grid content-start gap-2">
-          <Link to="/" className="hover:text-gold">Home</Link>
-          {NAV.map((n) => <Link key={n.to} to={n.to} className="hover:text-gold">{n.label}</Link>)}
+
+        {/* Column 2: Explore */}
+        <nav aria-label="Footer" className="grid content-start gap-2.5">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold/85">Explore</p>
+          {[{ to: "/", label: "Home" }, ...NAV].map((n) => (
+            <Link key={n.to} to={n.to} className="w-fit transition-colors hover:text-gold">
+              {n.label}
+            </Link>
+          ))}
         </nav>
-        <div className="grid content-start gap-2">
+
+        {/* Column 3: Get in Touch */}
+        <div className="grid content-start gap-2.5">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold/85">Get in Touch</p>
+          {PLACE.phone && (
+            <a className="flex w-fit items-center gap-2 transition-colors hover:text-gold" href={`tel:+91${PLACE.phone}`}>
+              <Phone size={15} className="text-gold" aria-hidden />
+              {PLACE.phone}
+            </a>
+          )}
+          <a className="flex w-fit items-center gap-2 transition-colors hover:text-gold" href={hello} target="_blank" rel="noreferrer">
+            <MessageCircle size={15} className="text-gold" aria-hidden />
+            WhatsApp us
+          </a>
+          <a className="flex w-fit items-center gap-2 transition-colors hover:text-gold" href={directions} target="_blank" rel="noreferrer">
+            <MapPin size={15} className="text-gold" aria-hidden />
+            Open in Google Maps
+          </a>
+        </div>
+
+        {/* Column 4: Plan Your Event */}
+        <div className="grid content-start gap-3">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold/85">Plan Your Event</p>
+          <p className="leading-relaxed text-mist/80">
+            Explore the halls, customize seating and colours in 3D, and get an instant estimate.
+          </p>
+          <Link to="/plan" className="btn btn-gold w-fit text-sm">
+            Check a date<ArrowRight size={16} aria-hidden />
+          </Link>
+        </div>
+      </div>
+
+      {/* Bottom copyright & Back to Top bar */}
+      <div className="wrap mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-gold/20 pt-5 text-xs text-dim">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <p>Prices on this site are estimates, confirmed on enquiry.</p>
           <p>
             Website by{" "}
@@ -25,6 +86,14 @@ export default function Footer() {
               : <span className="font-bold text-mist">{DEVELOPER.name}</span>}
           </p>
         </div>
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 px-3.5 py-1.5 font-semibold text-gold transition-colors hover:border-gold hover:bg-gold/10"
+        >
+          <ArrowUp size={14} aria-hidden />
+          Back to top
+        </button>
       </div>
     </footer>
   );

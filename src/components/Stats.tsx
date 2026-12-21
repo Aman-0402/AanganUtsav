@@ -29,18 +29,31 @@ function Count({ value, prefix = "", suffix = "" }: Omit<Stat, "label">) {
   return <span ref={ref}>{prefix}{n.toLocaleString("en-IN")}{suffix}</span>;
 }
 
-/** Row of big counting numbers. */
+/** Continuous editorial statistics strip with fine gold hairline dividers. */
 export default function Stats({ items }: { items: Stat[] }) {
   return (
-    <dl className="wrap grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-4">
-      {items.map((s) => (
-        <div key={s.label} className="bg-night/90 px-4 py-8 text-center md:py-10">
-          <dt className="order-2 mt-1 text-sm font-semibold uppercase tracking-widest text-dim">{s.label}</dt>
-          <dd className="font-display text-5xl text-gold md:text-6xl">
-            <Count value={s.value} prefix={s.prefix} suffix={s.suffix} />
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div className="border-y border-gold/20 bg-gradient-to-r from-transparent via-peacock/20 to-transparent py-10 md:py-14">
+      <dl className="wrap grid grid-cols-2 gap-y-10 md:grid-cols-4 md:gap-y-0">
+        {items.map((s, i) => (
+          <div
+            key={s.label}
+            className="group relative flex flex-col items-center justify-center px-4 text-center"
+          >
+            {i > 0 && (
+              <span
+                className="pointer-events-none absolute left-0 top-1/2 hidden h-16 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-gold/40 to-transparent md:block"
+                aria-hidden
+              />
+            )}
+            <dd className="font-display text-5xl tracking-tight text-gold transition-transform duration-500 group-hover:scale-105 md:text-6xl xl:text-7xl">
+              <Count value={s.value} prefix={s.prefix} suffix={s.suffix} />
+            </dd>
+            <dt className="mt-2 text-xs font-bold uppercase tracking-[0.22em] text-dim transition-colors duration-300 group-hover:text-mist">
+              {s.label}
+            </dt>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

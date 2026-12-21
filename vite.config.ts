@@ -21,5 +21,10 @@ export default defineConfig(({ command }) => ({
       }],
     },
   ],
-  server: { port: 5184 },
+  server: {
+    port: 5184,
+    proxy: {
+      "/api": "http://localhost:5185",
+    },
+  },
 }));
