@@ -14,3 +14,6 @@ Home, Halls, Rooms, Menu, Plan and Contact.
 
 **Try it:** open Plan, set the guest count, seating and decoration colour, and walk through the venue in 3D. The estimate updates and can be sent on WhatsApp.
 
+## Copyright and license
+
+Copyright (c) 2026 Aman Raj (GitHub: Aman-0402) and contributors. All rights reserved. This is a proprietary demo. You may view the live site, but the code, design and text may not be copied, reused or used to train or prompt AI tools without written permission. See [LICENSE](LICENSE). Libraries and photos keep their own licenses. To ask for permission or a website like this: https://aman-0402.github.io/freelancer/contact/
