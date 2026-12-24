@@ -4,6 +4,7 @@ A frontend-only sample website for hotels and marriage halls, shown to owners in
 
 - **Live:** https://aman-0402.github.io/AanganUtsav/
 - **Part of:** the freelance portfolio at https://aman-0402.github.io/freelancer/ (Work page)
+- **Want a site like this?** Pick the features and send them on WhatsApp: https://aman-0402.github.io/freelancer/work/aangan-utsav/start/
 
 > This is a demo. Names, prices and phone numbers are made up.
 
